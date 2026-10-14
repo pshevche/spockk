@@ -3636,3 +3636,9 @@ status = "blocked"
 reason = "The embedded spec has a single feature with `given`, `expect`, `when`, `then` and `cleanup` blocks, and Spockk's block-order validator rejects `when` directly after `expect`"
 gap = "https://github.com/pshevche/spockk/issues/665"
 decided = "2026-12-31"
+
+[["org.spockframework.runtime.StoreSpec#store is created and cleaned for each level"]]
+status = "blocked"
+reason = "The feature records the store contents from inside setupSpec and cleanupSpec via an instance method that reads specificationContext. Spockk rejects instance method calls in those fixtures ('Only companion object members and @Shared fields may be accessed from here'). Dropping those calls would change what the snapshot asserts"
+gap = "https://github.com/pshevche/spockk/issues/735"
+decided = "2026-10-14"
