@@ -3723,3 +3723,9 @@ status = "blocked"
 reason = "Upstream wraps the helper call in an interaction block, which Spockk has no equivalent for, so the spec cannot be written as is. Once the block exists, the port also depends on interactions in a companion object function being rejected (https://github.com/pshevche/spockk/issues/807)"
 gap = "https://github.com/pshevche/spockk/issues/944"
 decided = "2027-01-01"
+
+[["org.spockframework.smoke.VerifyEachBlocks#verifyEach can have an optional index parameter"]]
+status = "blocked"
+reason = "Spockk's verifyEach block only receives the element as its receiver, so a block that also takes the index does not compile"
+gap = "https://github.com/pshevche/spockk/issues/813"
+decided = "2026-10-26"
