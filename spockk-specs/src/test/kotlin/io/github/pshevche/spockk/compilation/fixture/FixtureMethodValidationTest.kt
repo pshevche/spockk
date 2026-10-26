@@ -80,6 +80,7 @@ class FixtureMethodValidationTest : BaseCompilationTest() {
     variable(fixtureMethodName).from("setup", "cleanup", "setupSpec", "cleanupSpec")
   }
 
+  @MigratedFrom("org.spockframework.smoke.SpecInheritance#cannot call super method from fixture method")
   fun `rejects fixture method calling super`(fixtureMethodName: String) {
     `when`
     val result =
