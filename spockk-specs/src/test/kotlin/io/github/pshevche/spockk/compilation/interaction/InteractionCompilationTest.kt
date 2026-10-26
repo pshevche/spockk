@@ -166,4 +166,46 @@ class InteractionCompilationTest : BaseCompilationTest() {
       checkExceptionThrownIdx > leaveScopeIdx
     }
   }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/807")
+  @MigratedFrom("org.spockframework.smoke.StaticMethodsInSpecifications#may not contain interactions")
+  fun `may not contain interactions`() {
+    `when`
+    val result = transform(
+      kotlin(
+        "StaticInteraction.kt",
+        """
+        import io.github.pshevche.spockk.lang.times
+
+        interface Adder {
+          fun add(elem: String)
+        }
+
+        class StaticInteraction : spock.lang.Specification() {
+          fun foo() {
+            io.github.pshevche.spockk.lang.given
+            val list = Mock(Adder::class.java)
+
+            io.github.pshevche.spockk.lang.`when`
+            list.add("elem")
+
+            io.github.pshevche.spockk.lang.then
+            elementAdded(list)
+          }
+
+          companion object {
+            @JvmStatic
+            fun elementAdded(list: Adder) {
+              1 * list.add("elem")
+            }
+          }
+        }
+        """.trimIndent()
+      )
+    )
+
+    then
+    !result.isSuccess()
+    result.compilation.messages.contains("Interactions cannot be declared in static scope")
+  }
 }
