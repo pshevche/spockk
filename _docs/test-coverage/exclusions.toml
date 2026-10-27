@@ -3848,3 +3848,8 @@ status = "blocked"
 reason = "The interaction DSL has no iterable response operator"
 gap = "https://github.com/pshevche/spockk/issues/781"
 decided = "2026-10-19"
+
+[["org.spockframework.smoke.condition.InvalidConditions#assignments are not allowed in explicit conditions (Groovy 2)"]]
+status = "not-applicable"
+reason = "The feature only runs on Groovy 2 (@Requires on the Groovy major version), and Spockk shades Groovy 5, so it can never execute"
+decided = "2026-10-27"
