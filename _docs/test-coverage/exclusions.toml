@@ -2077,3 +2077,15 @@ status = "blocked"
 reason = "Same as 'explicit condition': `assert(that(x, equalTo(43))) { \"oops!\" }` does not compile because that() returns Unit"
 gap = "https://github.com/pshevche/spockk/issues/875"
 decided = "2026-10-28"
+
+[["org.spockframework.smoke.condition.ExplicitConditionsInNestedPositions#in implicit condition"]]
+status = "blocked"
+reason = "A lambda-taking call as the whole implicit condition crashes the Kotlin compiler with a StackOverflowError during IR lowering"
+gap = "https://github.com/pshevche/spockk/issues/819"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.ExplicitConditionsInNestedPositions#deeply nested"]]
+status = "blocked"
+reason = "A lambda-taking call as the whole implicit condition crashes the Kotlin compiler with a StackOverflowError during IR lowering"
+gap = "https://github.com/pshevche/spockk/issues/819"
+decided = "2026-10-27"
