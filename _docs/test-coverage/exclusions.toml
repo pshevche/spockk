@@ -3391,3 +3391,8 @@ status = "blocked"
 reason = "Upstream asserts `1 * _._(_)`, which needs the wildcard target"
 gap = "https://github.com/pshevche/spockk/issues/1001"
 decided = "2026-11-10"
+
+[["org.spockframework.smoke.condition.ValueRendering#null toString"]]
+status = "not-applicable"
+reason = "Kotlin's `toString()` returns a non-null `String`, so a class whose `toString()` returns null cannot be written without bypassing the type system"
+decided = "2026-10-27"

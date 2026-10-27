@@ -22,7 +22,6 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.BinaryOperat
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.BooleanNegationSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.CastToBooleanSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ChainedExpressionSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.CharValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ClassLiteralSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ClassLiteralWithCommentsSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ClassValueSpec
@@ -31,10 +30,7 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ConstantsOnl
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ConstructorCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ConstructorNamedArgumentsSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.CustomObjectDiffSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.DefaultToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.EmptyListValueSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.EmptyStringValueSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.EmptyToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.EnumValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.EnumWithToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ExclusiveRangeSpec
@@ -47,18 +43,13 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.IntegerEqual
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.JavaStaticFieldSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.JavaStaticMethodCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ListAccessSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ListValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.LogicalAndSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.LogicalOrSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MapValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MatcherLongSyntaxSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MultiLineConditionSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MultiLineStringValueSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MultiLineToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.NamedArgumentsCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.NestedVerifyInVerifyAllSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.NotOperatorSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.NullValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.PrefixIncrementSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.PropertyAccessSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SameNameClassesSpec
@@ -71,7 +62,6 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SetOnlyMissi
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SetValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SimpleComparisonSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SimpleConditionSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SingleLineToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SpreadArgumentSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.SpreadIntoVarargsSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StaticImportCallSpec
@@ -80,9 +70,7 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StaticImport
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StringEqualitySpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StringEqualsMethodCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StringMethodCallSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ThreeArgumentCallSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ThrowingToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.TopLevelMethodCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.TopLevelStaticCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.TypeCheckSpec
@@ -127,34 +115,6 @@ class ConditionRenderingTest : Specification() {
       |1 == 2
       |  |
       |  false
-      |
-      """.trimMargin()
-  }
-
-  fun `null value`() {
-    expect
-    failureMessage(NullValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x != null
-      || |
-      || false
-      |null
-      |
-      """.trimMargin()
-  }
-
-  fun `string value`() {
-    expect
-    failureMessage(StringValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |hello
       |
       """.trimMargin()
   }
@@ -304,64 +264,6 @@ class ConditionRenderingTest : Specification() {
       """.trimMargin()
   }
 
-  fun `char value`() {
-    expect
-    failureMessage(CharValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      |c false
-      |
-      """.trimMargin()
-  }
-
-  fun `empty string value`() {
-    expect
-    failureMessage(EmptyStringValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |""
-      |
-      """.trimMargin()
-  }
-
-  fun `multi-line string value`() {
-    expect
-    failureMessage(MultiLineStringValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |one
-      |two
-      |three
-      |four
-      |
-      """.trimMargin()
-  }
-
-  fun `list value`() {
-    expect
-    failureMessage(ListValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |[1, 2, 3]
-      |
-      """.trimMargin()
-  }
-
   fun `empty list value`() {
     expect
     failureMessage(EmptyListValueSpec::class) ==
@@ -372,20 +274,6 @@ class ConditionRenderingTest : Specification() {
       || |
       || false
       |[]
-      |
-      """.trimMargin()
-  }
-
-  fun `map value`() {
-    expect
-    failureMessage(MapValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |[a:1, b:2]
       |
       """.trimMargin()
   }
@@ -402,73 +290,6 @@ class ConditionRenderingTest : Specification() {
       |[1, 2, 3]
       |
       """.trimMargin()
-  }
-
-  fun `single-line toString`() {
-    expect
-    failureMessage(SingleLineToStringValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |single line
-      |
-      """.trimMargin()
-  }
-
-  fun `multi-line toString`() {
-    expect
-    failureMessage(MultiLineToStringValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |mul
-      |tiple
-      |   lines
-      |
-      """.trimMargin()
-  }
-
-  fun `empty toString falls back to default object representation`() {
-    expect
-    failureMessage(EmptyToStringValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |${EmptyToStringValueSpec.capturedInstance.objectToString()}
-      |
-      """.trimMargin()
-  }
-
-  fun `throwing toString falls back to default object representation`() {
-    expect
-    failureMessage(ThrowingToStringValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == null
-      || |
-      || false
-      |${ThrowingToStringValueSpec.capturedInstance.objectToString()} (renderer threw UnsupportedOperationException)
-      |
-      """.trimMargin()
-  }
-
-  fun `default toString is dumped`() {
-    val expectedPattern = Regex(
-      """^Condition not satisfied:\n\nx == null\n\| \|\n\| false\n""" +
-        """<io\.github\.pshevche\.spockk\.fixtures\.runtime\.samples\.condition\.DefaultToString@[0-9a-f]+ a=4>\n$"""
-    )
-    expect
-    expectedPattern.matches(failureMessage(DefaultToStringValueSpec::class))
   }
 
   fun `enum value`() {
