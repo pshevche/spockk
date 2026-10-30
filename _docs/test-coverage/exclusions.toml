@@ -3397,3 +3397,15 @@ status = "blocked"
 reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
 gap = "https://github.com/pshevche/spockk/issues/1175"
 decided = "2026-12-30"
+
+[["org.spockframework.smoke.extension.TempDirExtensionSpec#cleanup mode can be controlled"]]
+status = "blocked"
+reason = "Spockk rejects parameters on setupSpec/setup, so @TempDir cannot be injected into fixture method parameters"
+gap = "https://github.com/pshevche/spockk/issues/927"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.TempDirExtensionSpec#define cleanup using configuration script"]]
+status = "blocked"
+reason = "Spockk rejects parameters on setupSpec/setup, so @TempDir cannot be injected into fixture method parameters"
+gap = "https://github.com/pshevche/spockk/issues/927"
+decided = "2026-10-30"
