@@ -37,4 +37,11 @@ object EngineTestKitUtils {
 
   fun executeAll(vararg selectors: DiscoverySelector): EngineExecutionResults =
     EngineTestKit.engine("spock").selectors(*selectors).execute()
+
+  fun executeAndCollectFailures(selector: DiscoverySelector): List<Throwable> =
+    executeAll(selector)
+      .allEvents()
+      .finished()
+      .list()
+      .mapNotNull { it.getPayload(TestExecutionResult::class.java).flatMap { r -> r.throwable }.orElse(null) }
 }
