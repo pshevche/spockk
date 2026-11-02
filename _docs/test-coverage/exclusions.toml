@@ -2167,3 +2167,8 @@ status = "blocked"
 reason = "Upstream uses the negated argument constraint `!0`; Spockk's interaction DSL only has any() and literal equality, so the Kotlin equivalent cannot be written"
 gap = "https://github.com/pshevche/spockk/issues/780"
 decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.PartialMocking#cannot stub (or mock) private method"]]
+status = "not-applicable"
+reason = "Upstream names a private method in a Spy stub and relies on Groovy ignoring access modifiers, so the stub silently never applies. Kotlin cannot reference a private member from the interaction, so there is nothing to express"
+decided = "2026-11-02"
