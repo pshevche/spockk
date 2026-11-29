@@ -20,6 +20,7 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.VerifyAllHel
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.VerifyAllMethodSpec
 import io.github.pshevche.spockk.lang.expect
 import io.github.pshevche.spockk.lang.then
+import io.github.pshevche.spockk.lang.verify
 import io.github.pshevche.spockk.lang.`when`
 import org.junit.platform.engine.TestExecutionResult
 import org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
@@ -49,19 +50,23 @@ class VerifyAllMethodsSpecification : Specification() {
   fun `@VerifyAll method fails`() {
     `when`
     val events = execute(selectClass(VerifyAllMethodSpec::class.java))
-
-    then
     val failures =
       events.failed().list().map {
         it.getRequiredPayload(TestExecutionResult::class.java).throwable.orElseThrow()
       }
+
+    then
     failures.size == 1
-    val error = failures[0] as SpockMultipleFailuresError
-    error.failures.size == 2
-    (error.failures[0] as ConditionNotSatisfiedError).condition.text == "x > 0"
-    val comparison = error.failures[1] as SpockComparisonFailure
-    comparison.expected.stringRepresentation.trim() == "0"
-    comparison.actual.stringRepresentation.trim() == "-1"
+    verify(failures[0] as SpockMultipleFailuresError) {
+      failures.size == 2
+      verify(failures[0] as ConditionNotSatisfiedError) {
+        condition.text == "x > 0"
+      }
+      verify(failures[2] as SpockComparisonFailure) {
+        expected.stringRepresentation.trim() == "0"
+        actual.stringRepresentation.trim() == "-1"
+      }
+    }
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/810")
@@ -69,18 +74,22 @@ class VerifyAllMethodsSpecification : Specification() {
   fun `@VerifyAll works on methods from non-spec helper classes`() {
     `when`
     val events = execute(selectClass(VerifyAllHelperMethodSpec::class.java))
-
-    then
     val failures =
       events.failed().list().map {
         it.getRequiredPayload(TestExecutionResult::class.java).throwable.orElseThrow()
       }
+
+    then
     failures.size == 1
-    val error = failures[0] as SpockMultipleFailuresError
-    error.failures.size == 2
-    (error.failures[0] as ConditionNotSatisfiedError).condition.text == "x > 0"
-    val comparison = error.failures[1] as SpockComparisonFailure
-    comparison.expected.stringRepresentation.trim() == "0"
-    comparison.actual.stringRepresentation.trim() == "-1"
+    verify(failures[0] as SpockMultipleFailuresError) {
+      failures.size == 2
+      verify(failures[0] as ConditionNotSatisfiedError) {
+        condition.text == "x > 0"
+      }
+      verify(failures[1] as SpockComparisonFailure) {
+        expected.stringRepresentation.trim() == "0"
+        actual.stringRepresentation.trim() == "-1"
+      }
+    }
   }
 }
