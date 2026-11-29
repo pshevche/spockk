@@ -191,6 +191,12 @@ reason = "An anonymous object literal inside a condition crashes the Kotlin comp
 gap = "https://github.com/pshevche/spockk/issues/749"
 decided = "2026-10-14"
 
+[["org.spockframework.smoke.Interceptors#interceptors are called in the correct order and with the correct context information"]]
+status = "blocked"
+reason = "The feature needs data-driven features in a superclass that has a subclass, which crashes the compiler plugin"
+gap = "https://github.com/pshevche/spockk/issues/776"
+decided = "2026-10-18"
+
 [["org.spockframework.smoke.DefaultValuesOfSharedFields#primitive types"]]
 status = "not-applicable"
 reason = "Upstream reads @Shared primitive fields that have no initializer and expects the JVM zero value. Kotlin requires every property to be initialized, so the zero value would be an explicit initializer, which tests the Kotlin compiler instead of Spock's field handling"
