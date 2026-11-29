@@ -783,3 +783,99 @@ status = "blocked"
 reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
 gap = "https://github.com/pshevche/spockk/issues/829"
 decided = "2026-11-05"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested lenient matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested regex finding"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested regex complex finding"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with variables"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with variable-literal"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with literal-variable"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with literals"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of strict matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of nested strict matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested regex matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#indirect regex find works with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex find works with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex find doesn't choke on non-String types"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#indirect regex match works with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex match with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex match doesn't choke on non-String types"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
