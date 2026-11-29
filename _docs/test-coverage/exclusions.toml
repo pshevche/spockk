@@ -191,6 +191,18 @@ reason = "An anonymous object literal inside a condition crashes the Kotlin comp
 gap = "https://github.com/pshevche/spockk/issues/749"
 decided = "2026-10-14"
 
+[["org.spockframework.smoke.WhenThenBlocks#chained blocks"]]
+status = "blocked"
+reason = "Spockk's block-order validator rejects a then block directly after another then block"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.WhenThenBlocks#combination of and-ed and chained block"]]
+status = "blocked"
+reason = "Spockk's block-order validator rejects a then block directly after another then block"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-10-26"
+
 [["org.spockframework.smoke.WithBlockPassingConditions#in block other than then/expect"]]
 status = "blocked"
 reason = "A feature that ends after a setup block does not compile, the block-order validator rejects it"
