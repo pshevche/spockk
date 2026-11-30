@@ -20,14 +20,12 @@ import io.github.pshevche.spockk.lang.`when`
 import org.spockframework.runtime.ConditionNotSatisfiedError
 import org.spockframework.runtime.SpockTimeoutError
 import spock.lang.FailsWith
-import spock.lang.Retry
 import spock.lang.Specification
 import spock.util.concurrent.BlockingVariables
 import kotlin.concurrent.thread
 
 class BlockingVariablesSpec : Specification() {
 
-  @Retry
   @MigratedFrom("spock.util.concurrent.BlockingVariablesSpec#passing example 1 - variable is read after it is written")
   fun `passing example 1 - variable is read after it is written`() {
     val vars = BlockingVariables()
@@ -40,7 +38,6 @@ class BlockingVariablesSpec : Specification() {
     vars.getProperty("foo") == 42
   }
 
-  @Retry
   @MigratedFrom("spock.util.concurrent.BlockingVariablesSpec#passing example 2 - variable is read before it is written")
   fun `passing example 2 - variable is read before it is written`() {
     val vars = BlockingVariables()
