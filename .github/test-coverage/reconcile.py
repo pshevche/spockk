@@ -442,15 +442,16 @@ def plan_hierarchy(
 MUTATION_PACING_SECONDS = 1
 
 
-def apply(mutations: list[Mutation], github, sleep=time.sleep) -> None:
+def apply(mutations: list[Mutation], github, sleep=time.sleep, known: dict[str, tuple[int, int]] = None) -> None:
     """Paces one request-ish per mutation; GitHub throttles bulk content creation (issues,
     comments, labels) more strictly than plain API reads, via a secondary rate limit that
     `GitHub._request` retries but that pacing avoids tripping in the first place.
 
     Also threads a namespaced ("spec"/"area"/"dashboard") key -> (issue number, issue id) map,
     seeded as each issue is created or updated, so a later `link_sub_issue` mutation can resolve
-    both ends whether they're pre-existing or were just created earlier in this same run."""
-    resolved: dict[str, tuple[int, int]] = {}
+    both ends whether they're pre-existing or were just created earlier in this same run.
+    `known` seeds the map with issues that exist but need no create/update this run."""
+    resolved: dict[str, tuple[int, int]] = dict(known or {})
 
     def _create(ns):
         created = github.post(
@@ -552,18 +553,22 @@ def run(
         return mutations
 
     check_blast_radius(mutations, max_mutations)
-    apply(mutations, github, sleep=sleep)
+    known = {f"spec:{key}": (issue.number, issue.id) for key, issue in existing_issues.items()}
+    known.update({f"area:{key}": (area.number, area.id) for key, area in (existing_areas or {}).items()})
+    if existing_dashboard:
+        known[f"dashboard:{DASHBOARD_KEY}"] = (existing_dashboard.number, existing_dashboard.id)
+    apply(mutations, github, sleep=sleep, known=known)
     return mutations
 
 
 def main(argv: list[str]) -> int:
     import argparse
-    import json
     import os
     from pathlib import Path
 
     from exclusions import load_exclusions
     from github_api import GitHub
+    from manifest import load_manifest
     from scanner import scan
 
     parser = argparse.ArgumentParser()
@@ -572,7 +577,7 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     repo_root = Path(__file__).parents[2]
-    manifest = json.loads((repo_root / "_docs" / "test-coverage" / "spock-inventory.json").read_text())
+    manifest = load_manifest()
     coverage = scan([repo_root / "spockk-specs" / "src" / "test", repo_root / "spockk-specs" / "src" / "testFixtures"])
     exclusions = load_exclusions()
 
