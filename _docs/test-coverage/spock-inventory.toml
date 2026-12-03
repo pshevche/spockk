@@ -4,8 +4,8 @@ excluded_classes = 81
 [upstream]
 repo = "spockframework/spock"
 ref = "master"
-sha = "3ff35eb838823f87510ad61b8095c75d1566a305"
-generated_at = "2026-11-23T14:08:10Z"
+sha = "51808afba5459b5b4761537a72cf44545cd4924c"
+generated_at = "2026-11-30T14:58:06Z"
 
 ["org.spockframework.datapipes.DataPipesIteratorSpec"]
 path = "spock-specs/src/test/groovy/org/spockframework/datapipes/DataPipesIteratorSpec.groovy"
