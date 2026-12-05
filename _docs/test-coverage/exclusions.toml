@@ -1116,6 +1116,7 @@ gap = "https://github.com/pshevche/spockk/issues/955"
 decided = "2026-11-02"
 
 [["org.spockframework.smoke.mock.SpreadWildcardUsage#may only be used at the end of an argument list"]]
-status = "not-applicable"
-reason = "Checks that Spock rejects the Groovy spread token *_ in a non-trailing position; Kotlin has no such token in an interaction, so the invalid placement cannot be written"
+status = "blocked"
+reason = "Spockk's interaction DSL has no spread wildcard, so there is no way to write an interaction that matches any argument list"
+gap = "https://github.com/pshevche/spockk/issues/955"
 decided = "2026-11-02"
