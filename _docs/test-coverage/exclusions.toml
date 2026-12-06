@@ -1204,3 +1204,27 @@ status = "blocked"
 reason = "Spockk's interaction DSL has no spread wildcard, so there is no way to write an interaction that matches any argument list"
 gap = "https://github.com/pshevche/spockk/issues/955"
 decided = "2026-11-02"
+
+[["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#collection condition matchCollectionsAsSet is transformed correctly"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
+
+[["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#collection condition matchCollectionsInAnyOrder is transformed correctly"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
+
+[["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#regex find conditions are transformed correctly"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
+
+[["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#regex match conditions are transformed correctly"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
