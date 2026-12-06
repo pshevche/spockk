@@ -14,7 +14,6 @@
 
 package io.github.pshevche.spockk.mock
 
-import groovy.lang.Closure
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.`when`
@@ -28,7 +27,7 @@ import java.lang.reflect.InvocationTargetException
 class MockingApiInvalidUsageSpec : Specification() {
 
   @Shared
-  private val closure: Closure<*> = object : Closure<Any?>(Any()) {}
+  private val action: () -> Unit = {}
 
   @Shared
   private val opts: Map<String, Any?> = mapOf()
@@ -47,32 +46,32 @@ class MockingApiInvalidUsageSpec : Specification() {
     methodName   ; args
     "Mock"       ; listOf<Any?>()
     "Mock"       ; listOf<Any?>(Runnable::class.java)
-    "Mock"       ; listOf<Any?>(Runnable::class.java, closure)
+    "Mock"       ; listOf<Any?>(Runnable::class.java, action)
     "Mock"       ; listOf<Any?>(opts)
     "Mock"       ; listOf<Any?>(opts, Runnable::class.java)
-    "Mock"       ; listOf<Any?>(opts, Runnable::class.java, closure)
-    "Mock"       ; listOf<Any?>(opts, closure)
-    "Mock"       ; listOf<Any?>(closure)
+    "Mock"       ; listOf<Any?>(opts, Runnable::class.java, action)
+    "Mock"       ; listOf<Any?>(opts, action)
+    "Mock"       ; listOf<Any?>(action)
 
     "Stub"       ; listOf<Any?>()
     "Stub"       ; listOf<Any?>(Runnable::class.java)
-    "Stub"       ; listOf<Any?>(Runnable::class.java, closure)
+    "Stub"       ; listOf<Any?>(Runnable::class.java, action)
     "Stub"       ; listOf<Any?>(opts)
     "Stub"       ; listOf<Any?>(opts, Runnable::class.java)
-    "Stub"       ; listOf<Any?>(opts, Runnable::class.java, closure)
-    "Stub"       ; listOf<Any?>(opts, closure)
-    "Stub"       ; listOf<Any?>(closure)
+    "Stub"       ; listOf<Any?>(opts, Runnable::class.java, action)
+    "Stub"       ; listOf<Any?>(opts, action)
+    "Stub"       ; listOf<Any?>(action)
 
     "Spy"        ; listOf<Any?>()
     "Spy"        ; listOf<Any?>(Runnable::class.java)
-    "Spy"        ; listOf<Any?>(Runnable::class.java, closure)
+    "Spy"        ; listOf<Any?>(Runnable::class.java, action)
     "Spy"        ; listOf<Any?>(opts)
     "Spy"        ; listOf<Any?>(opts, Runnable::class.java)
-    "Spy"        ; listOf<Any?>(opts, Runnable::class.java, closure)
-    "Spy"        ; listOf<Any?>(opts, closure)
-    "Spy"        ; listOf<Any?>(closure)
+    "Spy"        ; listOf<Any?>(opts, Runnable::class.java, action)
+    "Spy"        ; listOf<Any?>(opts, action)
+    "Spy"        ; listOf<Any?>(action)
     "Spy"        ; listOf<Any?>("Obj")
-    "Spy"        ; listOf<Any?>("Obj", closure)
+    "Spy"        ; listOf<Any?>("Obj", action)
   }
 
   // Picks the most specific overload by runtime argument types, like Groovy's dynamic dispatch.
