@@ -14,15 +14,12 @@
 
 package io.github.pshevche.spockk.compilation
 
-import com.tschuchort.compiletesting.SourceFile.Companion.kotlin
 import io.github.pshevche.spockk.compilation.TestDataFactory.specWithBody
 import io.github.pshevche.spockk.compilation.TestDataFactory.specWithFeatureBody
 import io.github.pshevche.spockk.fixtures.compilation.CompilationUtils.transform
-import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.`when`
 import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
-import spock.lang.PendingFeature
 import spock.lang.Specification
 
 @OptIn(ExperimentalCompilerApi::class)
