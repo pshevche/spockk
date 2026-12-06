@@ -707,6 +707,12 @@ reason = "The block-order validator rejects consecutive then blocks, which the f
 gap = "https://github.com/pshevche/spockk/issues/712"
 decided = "2026-10-31"
 
+[["org.spockframework.smoke.mock.TargetMatching#match any collaborator"]]
+status = "blocked"
+reason = "Spockk interactions have no wildcard target, so a 2 * _.run() interaction spanning several mocks cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
 [["org.spockframework.smoke.mock.GroovySpiesThatAreGlobal#mock instance method"]]
 status = "not-applicable"
 reason = "GroovySpy(type, global: true) intercepts every instance of the type through Groovy's metaclass, which has no Kotlin or JVM equivalent"
