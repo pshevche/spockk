@@ -63,6 +63,16 @@ reason = "Needs given:/expect: (checks the spy forwards to the real getter) foll
 gap = "https://github.com/pshevche/spockk/issues/665"
 decided = "2026-09-29"
 
+[["org.spockframework.smoke.CleanupBlocks#declared type of variable is kept"]]
+status = "not-applicable"
+reason = "Upstream asserts a runtime GroovyCastException from `int x = \"abc\"`; Kotlin rejects assigning a String to an Int at compile time, so the behavior cannot exist"
+decided = "2026-10-15"
+
+[["org.spockframework.smoke.CompileTimeErrorReporting#compiling with missing dependencies does not fail"]]
+status = "not-applicable"
+reason = "Exercises Groovy's ClassNode reflection (lazy class resolution through the embedded compiler) when a class references an annotation missing from the classpath; Spockk compiles Kotlin sources, which have no such AST-level class resolution path"
+decided = "2026-10-15"
+
 [["org.spockframework.runtime.ClosingOfDataProviders#close one provider which potentially throws an exception"]]
 status = "not-applicable"
 reason = "Upstream marks the whole class @Ignore (\"Method removed from PlatformParameterizedSpecRunner\"): it calls PlatformParameterizedSpecRunner.closeDataProviders, which no longer exists, so the feature never runs upstream. Spockk reuses Spock's own runner unchanged and has no equivalent code path to port"
@@ -185,6 +195,233 @@ status = "blocked"
 reason = "An anonymous object literal inside a condition crashes the Kotlin compiler during IR lowering once the plugin rewrites the condition"
 gap = "https://github.com/pshevche/spockk/issues/749"
 decided = "2026-10-14"
+
+[["org.spockframework.smoke.CleanupBlocks#is executed if no exception is thrown"]]
+status = "blocked"
+reason = "Upstream goes from the anonymous block straight to cleanup, which Spockk's block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/791"
+decided = "2026-10-25"
+
+[["org.spockframework.smoke.CleanupBlocks#if exception is thrown, code between occurrence of exception and cleanup-block is not executed"]]
+status = "blocked"
+reason = "Upstream goes from the anonymous block straight to cleanup, which Spockk's block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/791"
+decided = "2026-10-25"
+
+[["org.spockframework.smoke.CleanupBlocks#variable with primitive type can be read in cleanup-block"]]
+status = "blocked"
+reason = "Upstream has only a variable declaration followed by cleanup, which Spockk's block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/791"
+decided = "2026-10-25"
+
+[["org.spockframework.smoke.WhenThenBlocks#chained blocks"]]
+status = "blocked"
+reason = "Spockk's block-order validator rejects a then block directly after another then block"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.WhenThenBlocks#combination of and-ed and chained block"]]
+status = "blocked"
+reason = "Spockk's block-order validator rejects a then block directly after another then block"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.WithBlockPassingConditions#in block other than then/expect"]]
+status = "blocked"
+reason = "A feature that ends after a setup block does not compile, the block-order validator rejects it"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.WithBlockPassingConditions#in nested position"]]
+status = "blocked"
+reason = "verify inside a lambda is not rewritten, so a port would compile and pass without checking any condition"
+gap = "https://github.com/pshevche/spockk/issues/820"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.WithBlockPassingConditions#executed several times"]]
+status = "blocked"
+reason = "verify inside a lambda is not rewritten, so a port would compile and pass without checking any condition"
+gap = "https://github.com/pshevche/spockk/issues/820"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.condition.SatisfiedConditions#number"]]
+status = "not-applicable"
+reason = "Upstream uses the bare number 1 as an implicit condition, which passes through Groovy truth. Kotlin conditions must be Boolean, so `expect` with an Int does not compile"
+decided = "2026-10-28"
+
+[["org.spockframework.smoke.condition.SatisfiedConditions#object"]]
+status = "not-applicable"
+reason = "Upstream uses a non-null object as an implicit condition, which passes through Groovy truth. Kotlin conditions must be Boolean, so `expect` with an arbitrary object does not compile"
+decided = "2026-10-28"
+
+[["org.spockframework.smoke.condition.SatisfiedConditions#collection"]]
+status = "not-applicable"
+reason = "Upstream uses a non-empty list as an implicit condition, which passes through Groovy truth. Kotlin conditions must be Boolean, so `expect` with a collection does not compile"
+decided = "2026-10-28"
+
+[["org.spockframework.smoke.condition.SatisfiedConditions#++ and -- operators"]]
+status = "not-applicable"
+reason = "Upstream uses `x++`, `x--`, `++x` and `--x` as standalone conditions, each truthy through Groovy truth (non-zero Int). Kotlin conditions must be Boolean, so these Int-valued statements are not conditions"
+decided = "2026-10-28"
+
+[["org.spockframework.smoke.extension.FailsWithMisuse#@FailsWith on method can only refer to exception type"]]
+status = "not-applicable"
+reason = "Upstream checks the extension's runtime InvalidSpecException when @FailsWith(List) is compiled from a string. In Kotlin the annotation parameter is typed KClass<out Throwable>, so @FailsWith(List::class) is rejected by the Kotlin compiler (argument type mismatch) before Spockk or the engine ever sees it"
+decided = "2026-10-28"
+
+[["org.spockframework.smoke.extension.FailsWithMisuse#@FailsWith on class can only refer to exception type"]]
+status = "not-applicable"
+reason = "Same as the method-level variant: a non-exception type in @FailsWith on a class does not compile in Kotlin (KClass<out Throwable> expected), so the engine's InvalidSpecException path is unreachable from Kotlin sources"
+decided = "2026-10-28"
+
+[["org.spockframework.smoke.StaticTypeChecking#correctly spelled setup compiles successfully"]]
+status = "not-applicable"
+reason = "The feature checks that Groovy's @TypeChecked AST transformation accepts a method compiled inside a spec body. Kotlin is statically typed by default and has no such opt-in transformation, so there is nothing to port"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.Interceptors#interceptors are called in the correct order and with the correct context information"]]
+status = "blocked"
+reason = "The feature needs data-driven features in a superclass that has a subclass, which crashes the compiler plugin"
+gap = "https://github.com/pshevche/spockk/issues/776"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.DefaultValuesOfSharedFields#primitive types"]]
+status = "not-applicable"
+reason = "Upstream reads @Shared primitive fields that have no initializer and expects the JVM zero value. Kotlin requires every property to be initialized, so the zero value would be an explicit initializer, which tests the Kotlin compiler instead of Spock's field handling"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DefaultValuesOfSharedFields#wrapper types"]]
+status = "not-applicable"
+reason = "Upstream reads @Shared wrapper-typed fields that have no initializer and expects null. Kotlin requires every property to be initialized, so null would be an explicit initializer, which tests the Kotlin compiler instead of Spock's field handling"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DefaultValuesOfSharedFields#reference types"]]
+status = "not-applicable"
+reason = "Upstream reads @Shared reference-typed fields that have no initializer and expects null. Kotlin requires every property to be initialized, so null would be an explicit initializer, which tests the Kotlin compiler instead of Spock's field handling"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.FinalFields#can modify normal fields"]]
+status = "blocked"
+reason = "Checks the initial value in expect:, then reassigns in when:/then:. Spockk's block-order validator rejects when: after expect:, even though real Spock allows it. Moving the initial check elsewhere would change the block structure under test"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.FinalFields#can modify normal shared fields"]]
+status = "blocked"
+reason = "Same expect:/when:/then: shape as 'can modify normal fields', on a @Shared field. Spockk's block-order validator rejects when: after expect:"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.FinalFields#cannot modify final fields"]]
+status = "not-applicable"
+reason = "Upstream expects a runtime ReadOnlyPropertyException from Groovy's property setter on a final field. Kotlin rejects assigning to a val at compile time, so the runtime failure cannot occur and a port would only test the Kotlin compiler"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.FinalFields#cannot modify final shared fields"]]
+status = "not-applicable"
+reason = "Same as 'cannot modify final fields', for a @Shared final field: Kotlin rejects the val assignment at compile time, and there is no ReadOnlyPropertyException at runtime"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.DisambiguationInConditions#test java class forwarding to java class without type cast"]]
+status = "not-applicable"
+reason = "Groovy picks among overloaded constructors at runtime from argument types, so a null argument needs a cast ('null as String') to disambiguate; upstream checks that condition rewriting keeps that cast intact. Kotlin resolves overloads at compile time and an ambiguous call does not compile, so there is no runtime disambiguation to preserve. A constructor call is also not a Boolean, so it cannot be a Kotlin implicit condition"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DisambiguationInConditions#test java class forwarding to java class with type cast"]]
+status = "not-applicable"
+reason = "Same as 'test java class forwarding to java class without type cast': Groovy's runtime constructor-overload disambiguation of a null argument has no Kotlin counterpart, since overloads are resolved at compile time"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DisambiguationInConditions#test java class not forwarding"]]
+status = "not-applicable"
+reason = "Same as 'test java class forwarding to java class without type cast': Groovy's runtime constructor-overload disambiguation of a null argument has no Kotlin counterpart, since overloads are resolved at compile time"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DisambiguationInConditions#test groovy class forwarding to java class with type cast"]]
+status = "not-applicable"
+reason = "Same as 'test java class forwarding to java class without type cast': Groovy's runtime constructor-overload disambiguation of a null argument has no Kotlin counterpart, since overloads are resolved at compile time"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DisambiguationInConditions#test groovy class forwarding to groovy class with type cast"]]
+status = "not-applicable"
+reason = "Same as 'test java class forwarding to java class without type cast': Groovy's runtime constructor-overload disambiguation of a null argument has no Kotlin counterpart, since overloads are resolved at compile time"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DisambiguationInConditions#test groovy class not forwarding"]]
+status = "not-applicable"
+reason = "Same as 'test java class forwarding to java class without type cast': Groovy's runtime constructor-overload disambiguation of a null argument has no Kotlin counterpart, since overloads are resolved at compile time"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.FinalFieldsInitializer#normal fields don't need an initializer"]]
+status = "not-applicable"
+reason = "Checks that Groovy gives an uninitialized field the default null. Kotlin requires every property to be initialized (or lateinit), so there is no uninitialized field to observe and a port would only assert an explicit null"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.FinalFieldsInitializer#final fields need an initializer"]]
+status = "not-applicable"
+reason = "Expects the Spock compiler to reject a final field without an initializer. Kotlin rejects an uninitialized val itself, before the Spockk plugin runs, so a port would only test the Kotlin compiler"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.FinalFieldsInitializer#final shared fields need an initializer"]]
+status = "not-applicable"
+reason = "Expects the Spock compiler to reject an uninitialized @Shared final field. Kotlin rejects an uninitialized val itself, before the Spockk plugin runs, so a port would only test the Kotlin compiler"
+decided = "2026-10-18"
+
+[["org.spockframework.smoke.DefaultValuesOfUnsharedFields#primitive types"]]
+status = "not-applicable"
+reason = "Upstream reads primitive fields that have no initializer and expects the JVM zero value. Kotlin requires every property to be initialized, so the zero value would be an explicit initializer, which tests the Kotlin compiler instead of Spock's field handling"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DefaultValuesOfUnsharedFields#wrapper types"]]
+status = "not-applicable"
+reason = "Upstream reads wrapper-typed fields that have no initializer and expects null. Kotlin requires every property to be initialized, so null would be an explicit initializer, which tests the Kotlin compiler instead of Spock's field handling"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.DefaultValuesOfUnsharedFields#reference types"]]
+status = "not-applicable"
+reason = "Upstream reads reference-typed fields that have no initializer and expects null. Kotlin requires every property to be initialized, so null would be an explicit initializer, which tests the Kotlin compiler instead of Spock's field handling"
+decided = "2026-10-17"
+
+[["org.spockframework.smoke.ast.DataTablesAstSpec#data tables with #separators can be combined"]]
+status = "blocked"
+reason = "Spockk has no combined block label, so a where block with combined tables does not compile"
+gap = "https://github.com/pshevche/spockk/issues/793"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.ast.DataTablesAstSpec#filter block becomes its own method"]]
+status = "blocked"
+reason = "Spockk has no filter or combined block labels, so a where block with a filter does not compile"
+gap = "https://github.com/pshevche/spockk/issues/793"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.ast.BlocksAst#all observable blocks with empty labels"]]
+status = "blocked"
+reason = "Spockk has no filter or combined block labels, and its block-order validator rejects when after expect (https://github.com/pshevche/spockk/issues/665), so the upstream feature body does not compile"
+gap = "https://github.com/pshevche/spockk/issues/793"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.ast.BlocksAst#all observable blocks with labels and blocks"]]
+status = "blocked"
+reason = "Spockk has no filter or combined block labels, and its block-order validator rejects when after expect (https://github.com/pshevche/spockk/issues/665), so the upstream feature body does not compile"
+gap = "https://github.com/pshevche/spockk/issues/793"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.ast.BlocksAst#all observable blocks with GString labels"]]
+status = "blocked"
+reason = "The feature body uses given, expect, when, then in sequence, and Spockk's block-order validator rejects when after expect"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.extension.UseRestoreSystemPropertiesOnSpecClass#restores system properties for all methods (1)"]]
+status = "blocked"
+reason = "The feature body is only a setup: block. Spockk's block-order validator rejects a feature that ends with setup:, and a method with no block label is not discovered as a feature, so no faithful port compiles"
+gap = "https://github.com/pshevche/spockk/issues/860"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.UseRestoreSystemPropertiesOnSpecClass#restores system properties for all methods (2)"]]
+status = "blocked"
+reason = "Same as feature (1): the body is only a setup: block, which Spockk's block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/860"
 
 [["org.spockframework.runtime.GroovyRuntimeUtilIsVoidMethodSpec#void Java instance method"]]
 status = "not-applicable"
@@ -345,3 +582,613 @@ decided = "2026-11-03"
 status = "not-applicable"
 reason = "The feature only runs on Java 8 (@IgnoreIf on any newer JVM), and the project builds on JDK 21 only"
 decided = "2026-11-03"
+
+[["org.spockframework.smoke.mock.GroovyMockGlobalClass#Wildcard matching for static class methods returns correct results"]]
+status = "not-applicable"
+reason = "The feature relies on GroovySpy(ClassA, global: true) replacing static ClassA.get(_) calls through Groovy's metaclass registry; Kotlin static and companion calls never go through the metaclass, so global Groovy mocks have nothing to intercept"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.GroovyMockFinalClass#Mock for final class shall only change meta class of instance"]]
+status = "not-applicable"
+reason = "The feature asserts that GroovyMock() on a final class swaps only the instance's Groovy metaclass for a GroovyMockMetaClass. Kotlin calls are plain JVM bytecode and never consult the metaclass, so there is nothing to port"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.parameterization.ParameterizationScopes#in closure scope of derived data value"]]
+status = "blocked"
+reason = "A derived data variable that evaluates to a List and references another variable makes the compiler plugin reject the where block"
+gap = "https://github.com/pshevche/spockk/issues/1054"
+decided = "2026-11-03"
+
+[["org.spockframework.smoke.parameterization.ParameterizationScopes#in nested closure scope of derived data value"]]
+status = "blocked"
+reason = "A derived data variable that evaluates to a List and references another variable makes the compiler plugin reject the where block"
+gap = "https://github.com/pshevche/spockk/issues/1054"
+decided = "2026-11-03"
+
+[["org.spockframework.smoke.parameterization.ParameterizationScopes#in nested closure scope"]]
+status = "blocked"
+reason = "A lambda nested inside a condition makes the compiler plugin overflow the stack during IR lowering"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2026-11-03"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#wildcard interaction error includes unsatisfied interaction context"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#multiple unsatisfied interactions with wildcard"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#unsatisfied interaction on different mock is not shown"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#unsatisfied interaction on different method is not shown"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#satisfied interactions are not shown in unsatisfied list"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#partially matched interaction shown as unsatisfied"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#non-exhausted wildcard-count interaction is shown"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#wildcard method interaction shown with argument mismatch"]]
+status = "blocked"
+reason = "anyMethod() cannot constrain arguments, so `list._(1)` (any method, argument 1) cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/1004"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#wildcard target interaction shown with argument mismatch"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#wildcard target and method interaction shown with argument mismatch"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#multiple arguments show per-argument mismatch"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#varargs interaction shows mismatch"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#non-exhausted interaction in-order is shown"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#non-exhausted interaction in other scope is shown"]]
+status = "blocked"
+reason = "Spockk has no wildcard target, so the `0 * _` catch-all this feature asserts on does not compile"
+gap = "https://github.com/pshevche/spockk/issues/1001"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.TooManyInvocations#casts are printed for mock invocations"]]
+status = "not-applicable"
+reason = "Relies on GroovyMock(SomeStatic, global: true) intercepting a Groovy static call through the metaclass; Kotlin has no global static mock equivalent"
+decided = "2026-11-02"
+
+[["spock.util.concurrent.BlockingVariableSpec#variable is read after it is written"]]
+status = "blocked"
+reason = "Upstream calls Thread.yield(); a call with no arguments and no receiver crashes the compiler plugin in a feature body"
+gap = "https://github.com/pshevche/spockk/issues/1060"
+decided = "2026-11-09"
+
+[["spock.util.concurrent.BlockingVariableSpec#variable is read before it is written"]]
+status = "blocked"
+reason = "Upstream calls Thread.yield(); a call with no arguments and no receiver crashes the compiler plugin in a feature body"
+gap = "https://github.com/pshevche/spockk/issues/1060"
+decided = "2026-11-09"
+
+[["spock.util.OperatingSystemSpec#provides convenience methods to test for family"]]
+status = "blocked"
+reason = "Lambdas in more than one where-table column make the Kotlin backend fail with a JVM signature clash"
+gap = "https://github.com/pshevche/spockk/issues/1081"
+decided = "2026-11-06"
+
+[["spock.util.EmbeddedSpecRunnerClassLoaderSpec#EmbeddedSpecRunner with different ClassLoader"]]
+status = "not-applicable"
+reason = "Tests Spock's EmbeddedSpecRunner, a test utility that compiles Groovy spec source at runtime against a custom ClassLoader. Spockk has no such runner and its specs are compiled ahead of time, so there is no behavior to port"
+decided = "2026-11-06"
+
+[["spock.util.EmbeddedSpecRunnerClassLoaderSpec#EmbeddedSpecRunner with different ClassLoader - unable to see Spock"]]
+status = "not-applicable"
+reason = "Same as 'EmbeddedSpecRunner with different ClassLoader': asserts that EmbeddedSpecRunner's Groovy compilation fails with 'unable to resolve class Specification' when the ClassLoader hides Spock. Spockk has no embedded runner or runtime Groovy compilation"
+decided = "2026-11-06"
+
+[["org.spockframework.smoke.traits.BasicTraitUsage#call trait method"]]
+status = "not-applicable"
+reason = "Exercises Groovy traits (@Stepwise spec implementing MyTrait, which carries state and mixes in setup/cleanup/setupSpec fixture methods). Kotlin has no trait construct: interfaces cannot hold state, and their methods are not mixed in as fixture methods, so there is nothing to port"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.traits.BasicTraitUsage#mutate trait state"]]
+status = "not-applicable"
+reason = "Exercises Groovy traits (@Stepwise spec implementing MyTrait, which carries state and mixes in setup/cleanup/setupSpec fixture methods). Kotlin has no trait construct: interfaces cannot hold state, and their methods are not mixed in as fixture methods, so there is nothing to port"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.traits.BasicTraitUsage#call trait method from condition"]]
+status = "not-applicable"
+reason = "Exercises Groovy traits (@Stepwise spec implementing MyTrait, which carries state and mixes in setup/cleanup/setupSpec fixture methods). Kotlin has no trait construct: interfaces cannot hold state, and their methods are not mixed in as fixture methods, so there is nothing to port"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.traits.BasicTraitUsage#access trait state from condition"]]
+status = "not-applicable"
+reason = "Exercises Groovy traits (@Stepwise spec implementing MyTrait, which carries state and mixes in setup/cleanup/setupSpec fixture methods). Kotlin has no trait construct: interfaces cannot hold state, and their methods are not mixed in as fixture methods, so there is nothing to port"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.traits.BasicTraitUsage#mix in setup() method"]]
+status = "not-applicable"
+reason = "Exercises Groovy traits (@Stepwise spec implementing MyTrait, which carries state and mixes in setup/cleanup/setupSpec fixture methods). Kotlin has no trait construct: interfaces cannot hold state, and their methods are not mixed in as fixture methods, so there is nothing to port"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.traits.BasicTraitUsage#mix in cleanup() method"]]
+status = "not-applicable"
+reason = "Exercises Groovy traits (@Stepwise spec implementing MyTrait, which carries state and mixes in setup/cleanup/setupSpec fixture methods). Kotlin has no trait construct: interfaces cannot hold state, and their methods are not mixed in as fixture methods, so there is nothing to port"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.traits.BasicTraitUsage#mix in setupSpec() method"]]
+status = "not-applicable"
+reason = "Exercises Groovy traits (@Stepwise spec implementing MyTrait, which carries state and mixes in setup/cleanup/setupSpec fixture methods). Kotlin has no trait construct: interfaces cannot hold state, and their methods are not mixed in as fixture methods, so there is nothing to port"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.mock.GlobalInteractions#required interaction"]]
+status = "blocked"
+reason = "A Mock builder block does not verify its cardinality, and @FailsWith cannot be combined with @PendingFeature to commit the failing port meanwhile"
+gap = "https://github.com/pshevche/spockk/issues/965"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.GlobalInteractions#required interaction defined in helper method"]]
+status = "blocked"
+reason = "A Mock builder block does not verify its cardinality, and @FailsWith cannot be combined with @PendingFeature to commit the failing port meanwhile"
+gap = "https://github.com/pshevche/spockk/issues/965"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.GlobalInteractionsInCleanup#run a successful test"]]
+status = "blocked"
+reason = "Interactions in a setup() fixture method are never rewritten, so the global interaction the feature relies on throws inside the fixture, which @PendingFeature cannot cover"
+gap = "https://github.com/pshevche/spockk/issues/1090"
+decided = "2026-11-06"
+
+[["org.spockframework.smoke.mock.GlobalInteractionsInCleanup#run a failing test"]]
+status = "blocked"
+reason = "Interactions in a setup() fixture method are never rewritten, so the global interaction the feature relies on throws inside the fixture, which @PendingFeature cannot cover"
+gap = "https://github.com/pshevche/spockk/issues/1090"
+decided = "2026-11-06"
+
+[["org.spockframework.smoke.mock.RemainingBehaviorSameAsForUnorderedInteractions#too few invocations for one of the when-blocks"]]
+status = "blocked"
+reason = "The block-order validator rejects consecutive then blocks, which the feature needs to check each when-block's interactions separately"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.RemainingBehaviorSameAsForUnorderedInteractions#too many invocations for one of the when-blocks"]]
+status = "blocked"
+reason = "The block-order validator rejects consecutive then blocks, which the feature needs to check each when-block's interactions separately"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.InteractionScopes#local interactions are valid during execution of associated when-block"]]
+status = "blocked"
+reason = "The block-order validator rejects an expect block directly after a then block, which the feature needs"
+gap = "https://github.com/pshevche/spockk/issues/981"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.mock.InteractionScopes#global interactions are valid from the point of their definition to the end of the iteration"]]
+status = "blocked"
+reason = "The block-order validator rejects a when block directly after an expect block, which the feature needs"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.condition.ExplicitConditionsInFixtureMethods#dummy feature that triggers setup and cleanup"]]
+status = "blocked"
+reason = "The spec asserts that an explicit assert in setupSpec, cleanupSpec, setup and cleanup throws ConditionNotSatisfiedError, but Spockk does not rewrite assert in fixture methods and @PendingFeature cannot mark a fixture method, so the port would fail the whole class"
+gap = "https://github.com/pshevche/spockk/issues/761"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.ExplicitConditionsInFields#explicit condition in instance field"]]
+status = "blocked"
+reason = "A feature that ends after a setup block does not compile, and this one has no when or expect block"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.condition.ExplicitConditionsInFields#explicit condition in shared field"]]
+status = "blocked"
+reason = "A feature that ends after a setup block does not compile, and this one has no when or expect block"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.RestoreSystemPropertiesExtension#restores properties for each iteration of a data-driven feature method"]]
+status = "blocked"
+reason = "Checks a property is unset in expect: before setting it in when:/then:. Spockk's block-order validator rejects 'when:' after 'expect:', even though real Spock allows it. Replacing expect with given would stop the precondition from being checked"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-29"
+
+[["org.spockframework.smoke.extension.RestoreSystemPropertiesExtension#restores system properties for methods annotated with @RestoreSystemProperties"]]
+status = "blocked"
+reason = "The feature has only a setup: block. Spockk rejects a feature that ends after setup/given, and adding an expect block would reshape the test"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.RestoreSystemPropertiesExtension#does not restore system properties for methods not annotated with @RestoreSystemProperties"]]
+status = "blocked"
+reason = "The feature has only a setup: block. Spockk rejects a feature that ends after setup/given, and adding an expect block would reshape the test"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.InheritedTagExtension#class level tags"]]
+status = "blocked"
+reason = "Reading the tag values needs a lambda inside the condition, which crashes the Kotlin compiler with a StackOverflowError once the plugin rewrites it"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.InheritedTagExtension#method level tags"]]
+status = "blocked"
+reason = "Reading the tag values needs a lambda inside the condition, which crashes the Kotlin compiler with a StackOverflowError once the plugin rewrites it"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.InheritedTagExtension#multi tags"]]
+status = "blocked"
+reason = "Reading the tag values needs a lambda inside the condition, which crashes the Kotlin compiler with a StackOverflowError once the plugin rewrites it"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.InheritedTagExtension#inherited tags"]]
+status = "blocked"
+reason = "Reading the tag values needs a lambda inside the condition, which crashes the Kotlin compiler with a StackOverflowError once the plugin rewrites it"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.mock.MockingAndBridgeMethods#bridge methods are not intercepted"]]
+status = "blocked"
+reason = "Spockk response lambdas only receive the argument list, not the IMockInvocation, so the feature's check on the intercepted method (its parameter types) cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/1011"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.mock.MockingAndBridgeMethods#bridge methods that override concrete methods in a supertype are still intercepted - check stubbed values"]]
+status = "blocked"
+reason = "The feature declares its response statements inside the when block, which Spockk's interaction DSL rejects at runtime"
+gap = "https://github.com/pshevche/spockk/issues/992"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.mock.MockingAndBridgeMethods#bridge methods that override concrete methods in a supertype are still intercepted - check mocking"]]
+status = "blocked"
+reason = "Spockk response lambdas only receive the argument list, not the IMockInvocation, so the feature's check on the intercepted method (Method.isBridge) cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/1011"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.mock.MockingAndBridgeMethods#check mocking of non-bridge methods"]]
+status = "blocked"
+reason = "Spockk response lambdas only receive the argument list, not the IMockInvocation, so the feature's check on the intercepted method (Method.isBridge) cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/1011"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.mock.MockingAndBridgeMethods#bridge methods that override concrete methods in a supertype are still intercepted - check stubbing"]]
+status = "blocked"
+reason = "Spockk response lambdas only receive the argument list, not the IMockInvocation, so the feature's check on the intercepted method (Method.isBridge) cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/1011"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.mock.MockingAndBridgeMethods#bridge methods that override concrete methods in a supertype are still intercepted - check spying"]]
+status = "blocked"
+reason = "Spockk response lambdas only receive the argument list, not the IMockInvocation, so the feature's check on the intercepted method (Method.isBridge) cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/1011"
+decided = "2026-11-01"
+
+[["org.spockframework.smoke.mock.OrderedInteractions#basic passing example"]]
+status = "blocked"
+reason = "Needs consecutive then blocks to express the ordered interaction, which the block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.OrderedInteractions#basic failing example"]]
+status = "blocked"
+reason = "Needs consecutive then blocks to express the ordered interaction, which the block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.OrderedInteractions#order of invocations belonging to interactions in same then-block is undefined"]]
+status = "blocked"
+reason = "Needs consecutive then blocks to express the ordered interaction, which the block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.OrderedInteractions#'too many invocations' wins over 'wrong invocation order'"]]
+status = "blocked"
+reason = "Needs consecutive then blocks to express the ordered interaction, which the block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.OrderedInteractions#up to five previous mock invocations are rendered"]]
+status = "blocked"
+reason = "Needs consecutive then blocks to express the ordered interaction, which the block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.OrderedInteractions#mock invocation order works correctly with nested invocations"]]
+status = "blocked"
+reason = "Needs consecutive then blocks to express the ordered interaction, which the block-order validator rejects"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#final where-block variable can be used in data table cells"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#final where-block variable is evaluated once and reused across providers"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#final where-block variable can be used in a derived data variable"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#where-block variable is not visible in the feature body"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot even declare the variable whose scoping it checks, so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#where-block variable initializer can read a @Shared field"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#final where-block variable works with combined data providers"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829) and defines no combined block label (issue 793), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#final multiple-assignment where-block variables can be used"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), including destructuring declarations, so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#final multiple-assignment where-block variables are evaluated once and reused across providers"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), including destructuring declarations, so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#a where-block variable can reference an earlier where-block variable"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#a where-block variable closure can capture another where-block variable"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#a where-block variable can be the source of data pipes"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#filter-block can reference a where-block variable"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829) and defines no filter block label (issue 793), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#a failing where-block variable initializer fails the feature with the original exception"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#an AutoCloseable where-block variable is closed once after the feature completes"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#AutoCloseable where-block variables are closed in reverse declaration order"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#a failure while closing a where-block variable is swallowed"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#already-created where-block variables are closed in reverse order when a later initializer throws"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#already-created destructured where-block variables are closed when a later initializer throws"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), including destructuring declarations, so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#a close failure while cleaning up after a failed initializer is attached as suppressed"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.parameterization.WhereBlockVariables#a where-block variable that is not AutoCloseable is left untouched"]]
+status = "blocked"
+reason = "Spockk's where block rejects a plain local declaration (issue 829), so the feature cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/829"
+decided = "2026-11-05"
+
+[["org.spockframework.smoke.mock.GroovyMocks#implement GroovyObject"]]
+status = "not-applicable"
+reason = "GroovyMock exists to create mocks with Groovy metaclass dispatch, and the feature asserts the mock implements GroovyObject. Spockk has no GroovyMock equivalent, and Kotlin types never go through Groovy's metaclass"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.GroovyMocks#global GroovyMocks can't be created for a type that is already mocked"]]
+status = "not-applicable"
+reason = "Global GroovyMock, GroovyStub and GroovySpy replace the Groovy metaclass of a type. Kotlin types never go through Groovy's metaclass, and Spockk has no equivalent of these entry points"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested lenient matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested regex finding"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested regex complex finding"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with variables"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with variable-literal"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with literal-variable"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of lenient matching with literals"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of strict matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#rendering of nested strict matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#nested regex matching"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#indirect regex find works with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex find works with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex find doesn't choke on non-String types"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#indirect regex match works with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex match with different representations"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.condition.CollectionConditionRendering#regex match doesn't choke on non-String types"]]
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.mock.SpreadWildcardUsage#match any arguments"]]
+status = "blocked"
+reason = "Spockk's interaction DSL has no spread wildcard, so there is no way to write an interaction that matches any argument list"
+gap = "https://github.com/pshevche/spockk/issues/955"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.SpreadWildcardUsage#match any remaining arguments"]]
+status = "blocked"
+reason = "Matching a fixed leading argument followed by any remaining arguments needs a spread wildcard, which Spockk's interaction DSL lacks; any() matches exactly one argument"
+gap = "https://github.com/pshevche/spockk/issues/955"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.SpreadWildcardUsage#mach any remaining arguments (w/ varargs)"]]
+status = "blocked"
+reason = "Every interaction in the feature relies on a spread wildcard over a vararg method's arguments, which Spockk's interaction DSL lacks"
+gap = "https://github.com/pshevche/spockk/issues/955"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.SpreadWildcardUsage#may only be used at the end of an argument list"]]
+status = "blocked"
+reason = "Spockk's interaction DSL has no spread wildcard, so there is no way to write an interaction that matches any argument list"
+gap = "https://github.com/pshevche/spockk/issues/955"
+decided = "2026-11-02"
