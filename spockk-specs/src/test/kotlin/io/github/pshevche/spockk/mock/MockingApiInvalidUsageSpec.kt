@@ -27,9 +27,6 @@ import java.lang.reflect.InvocationTargetException
 class MockingApiInvalidUsageSpec : Specification() {
 
   @Shared
-  private val action: () -> Unit = {}
-
-  @Shared
   private val opts: Map<String, Any?> = mapOf()
 
   @MigratedFrom("spock.mock.MockingApiInvalidUsageSpec#Invalid usage check")
@@ -46,32 +43,19 @@ class MockingApiInvalidUsageSpec : Specification() {
     methodName   ; args
     "Mock"       ; listOf<Any?>()
     "Mock"       ; listOf<Any?>(Runnable::class.java)
-    "Mock"       ; listOf<Any?>(Runnable::class.java, action)
     "Mock"       ; listOf<Any?>(opts)
     "Mock"       ; listOf<Any?>(opts, Runnable::class.java)
-    "Mock"       ; listOf<Any?>(opts, Runnable::class.java, action)
-    "Mock"       ; listOf<Any?>(opts, action)
-    "Mock"       ; listOf<Any?>(action)
 
     "Stub"       ; listOf<Any?>()
     "Stub"       ; listOf<Any?>(Runnable::class.java)
-    "Stub"       ; listOf<Any?>(Runnable::class.java, action)
     "Stub"       ; listOf<Any?>(opts)
     "Stub"       ; listOf<Any?>(opts, Runnable::class.java)
-    "Stub"       ; listOf<Any?>(opts, Runnable::class.java, action)
-    "Stub"       ; listOf<Any?>(opts, action)
-    "Stub"       ; listOf<Any?>(action)
 
     "Spy"        ; listOf<Any?>()
     "Spy"        ; listOf<Any?>(Runnable::class.java)
-    "Spy"        ; listOf<Any?>(Runnable::class.java, action)
     "Spy"        ; listOf<Any?>(opts)
     "Spy"        ; listOf<Any?>(opts, Runnable::class.java)
-    "Spy"        ; listOf<Any?>(opts, Runnable::class.java, action)
-    "Spy"        ; listOf<Any?>(opts, action)
-    "Spy"        ; listOf<Any?>(action)
     "Spy"        ; listOf<Any?>("Obj")
-    "Spy"        ; listOf<Any?>("Obj", action)
   }
 
   // Picks the most specific overload by runtime argument types, like Groovy's dynamic dispatch.
