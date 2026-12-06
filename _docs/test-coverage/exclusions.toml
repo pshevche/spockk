@@ -1206,21 +1206,25 @@ gap = "https://github.com/pshevche/spockk/issues/955"
 decided = "2026-11-02"
 
 [["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#collection condition matchCollectionsAsSet is transformed correctly"]]
-status = "not-applicable"
-reason = "Snapshots how Spock's ConditionRewriter turns the `=~` collection operator into `SpockRuntime.matchCollectionsAsSet`. Kotlin has no `=~` operator for the rewriter to carry, and Spockk adds no equivalent, so there is no source construct to transform"
-decided = "2026-10-26"
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
 
 [["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#collection condition matchCollectionsInAnyOrder is transformed correctly"]]
-status = "not-applicable"
-reason = "Snapshots how Spock's ConditionRewriter turns the `==~` collection operator into `SpockRuntime.matchCollectionsInAnyOrder`. Kotlin has no `==~` operator for the rewriter to carry, and Spockk adds no equivalent, so there is no source construct to transform"
-decided = "2026-10-26"
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
 
 [["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#regex find conditions are transformed correctly"]]
-status = "not-applicable"
-reason = "Snapshots the Groovy `=~` regex find operator inside a condition. Kotlin has no regex operators; `Regex.containsMatchIn` is an ordinary method call already covered by the generic method-call condition samples"
-decided = "2026-10-26"
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
 
 [["org.spockframework.smoke.ast.condition.CollectionConditionAstSpec#regex match conditions are transformed correctly"]]
-status = "not-applicable"
-reason = "Snapshots the Groovy `==~` regex match operator inside a condition. Kotlin has no regex operators; `Regex.matches` is an ordinary method call already covered by the generic method-call condition samples"
-decided = "2026-10-26"
+status = "blocked"
+reason = "Spockk doesn't provide Kotlin-native alternative to operators for lenient/strict condition matching"
+gap = "https://github.com/pshevche/spockk/issues/1134"
+decided = "2026-12-06"
