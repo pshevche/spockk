@@ -19,11 +19,16 @@ import io.github.pshevche.spockk.compilation.BaseCompilationTest
 import io.github.pshevche.spockk.compilation.TestDataFactory.specWithBody
 import io.github.pshevche.spockk.fixtures.compilation.CompilationUtils.transform
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
+import io.github.pshevche.spockk.lang.given
 import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.variable
 import io.github.pshevche.spockk.lang.`when`
 import io.github.pshevche.spockk.lang.where
 import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
+import org.spockframework.runtime.SpecInfoBuilder
+import org.spockframework.runtime.SpockException
+import org.spockframework.runtime.model.MethodKind
+import spock.lang.PendingFeature
 
 @OptIn(ExperimentalCompilerApi::class)
 class FixtureMethodValidationTest : BaseCompilationTest() {
@@ -248,6 +253,49 @@ class FixtureMethodValidationTest : BaseCompilationTest() {
     variable(fixtureMethodName).from("setup", "cleanup", "setupSpec", "cleanupSpec")
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/792")
+  @MigratedFrom("org.spockframework.runtime.model.SpecInfoSpec#multiple fixture methods are not supported")
+  fun `multiple fixture methods are not supported`(fixtureMethod: String, kind: MethodKind) {
+    given
+    val result =
+      transform(
+        specWithBody(
+          """
+                fun $fixtureMethod() {
+                    println("default")
+                }
+
+                fun $fixtureMethod(param: String) {
+                    println(param)
+                }
+
+                fun `some feature`() {
+                    io.github.pshevche.spockk.lang.expect
+                    assert(true)
+                }
+                """
+            .trimIndent()
+        )
+      )
+
+    `when`
+    SpecInfoBuilder(result.compilation.classLoader.loadClass("Spec")).build()
+
+    then
+    val ex = thrown(SpockException::class.java)
+    ex.message ==
+      "Multiple $kind methods found in 'Spec'. " +
+      "Methods [public final void Spec.$fixtureMethod(), public final void Spec.$fixtureMethod(java.lang.String)]. " +
+      "There can only be one per specification class."
+
+    where
+    fixtureMethod ; kind
+    "setup"       ; MethodKind.SETUP
+    "cleanup"     ; MethodKind.CLEANUP
+    "setupSpec"   ; MethodKind.SETUP_SPEC
+    "cleanupSpec" ; MethodKind.CLEANUP_SPEC
+  }
+
   fun `supports @Shared fields accessed in #fixtureMethodName`(fixtureMethodName: String) {
     `when`
     val result =
@@ -281,5 +329,103 @@ class FixtureMethodValidationTest : BaseCompilationTest() {
 
     where
     variable(fixtureMethodName).from("setupSpec", "setup", "cleanup", "cleanupSpec")
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/755")
+  @MigratedFrom("org.spockframework.smoke.CompileTimeErrorReporting#constructor declaration")
+  fun `constructor declaration`() {
+    `when`
+    val result =
+      transform(
+        SourceFile.kotlin(
+          "Spec.kt",
+          """
+          class Spec : spock.lang.Specification {
+              constructor() : super()
+
+              fun `some feature`() {
+                  io.github.pshevche.spockk.lang.expect
+                  assert(true)
+              }
+          }
+          """
+            .trimIndent()
+        )
+      )
+
+    then
+    !result.isSuccess()
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/756")
+  @MigratedFrom("org.spockframework.smoke.MisspelledFixtureMethods#misspelled setup causes compile error")
+  fun `misspelled setup causes compile error`() {
+    `when`
+    val result = transform(specWithBody("fun setUp() {}"))
+
+    then
+    !result.isSuccess()
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/756")
+  @MigratedFrom("org.spockframework.smoke.MisspelledFixtureMethods#misspelled cleanup causes compile error")
+  fun `misspelled cleanup causes compile error`() {
+    `when`
+    val result = transform(specWithBody("fun cLeanup() {}"))
+
+    then
+    !result.isSuccess()
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/756")
+  @MigratedFrom("org.spockframework.smoke.MisspelledFixtureMethods#misspelled setupSpec causes compile error")
+  fun `misspelled setupSpec causes compile error`() {
+    `when`
+    val result = transform(specWithBody("fun setupspec() {}"))
+
+    then
+    !result.isSuccess()
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/756")
+  @MigratedFrom("org.spockframework.smoke.CompileTimeErrorReporting#wrong spelling of 'setup' method")
+  fun `wrong spelling of 'setup' method`() {
+    `when`
+    val result =
+      transform(
+        specWithBody(
+          """
+          fun setUp() {}
+
+          fun `some feature`() {
+              io.github.pshevche.spockk.lang.expect
+              assert(true)
+          }
+          """
+            .trimIndent()
+        )
+      )
+
+    then
+    !result.isSuccess()
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/756")
+  @MigratedFrom("org.spockframework.smoke.MisspelledFixtureMethods#misspelled cleanupSpec causes compile error")
+  fun `misspelled cleanupSpec causes compile error`() {
+    `when`
+    val result = transform(specWithBody("fun CleanupSpec() {}"))
+
+    then
+    !result.isSuccess()
+  }
+
+  @MigratedFrom("org.spockframework.smoke.MisspelledFixtureMethods#correctly spelled setup compiles successfully")
+  fun `correctly spelled setup compiles successfully`() {
+    `when`
+    val result = transform(specWithBody("fun setup() {}"))
+
+    then
+    result.isSuccess()
   }
 }
