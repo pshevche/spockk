@@ -21,6 +21,10 @@ import io.github.pshevche.spockk.lang.times
 import io.github.pshevche.spockk.lang.`when`
 import spock.lang.Specification
 
+/**
+ * Original spec exercises Groovy's syntax sugar for specifying a Map argument either as an explicit map or as flat named parameters.
+ * There is no equivalent syntax in Kotlin, so we exercise the Kotlin's named arguments syntax, which is a bit different.
+ */
 class MockingMethodsWithNamedParameters : Specification() {
 
   @MigratedFrom("org.spockframework.smoke.mock.MockingMethodsWithNamedParameters#basic usage")
@@ -28,15 +32,13 @@ class MockingMethodsWithNamedParameters : Specification() {
     val collaborator = Mock(NamedParametersCollaborator::class.java)
 
     `when`
-    collaborator.method(mapOf("arg1" to 1, "arg2" to 2))
-    collaborator.method(mapOf("arg1" to 1, "arg2" to 2))
+    collaborator.method(arg2 = 2, arg1 = 1)
 
     then
-    1 * collaborator.method(mapOf("arg1" to 1, "arg2" to 2))
-    1 * collaborator.method(mapOf("arg1" to 1, "arg2" to 2))
+    1 * collaborator.method(1, 2)
   }
 }
 
 interface NamedParametersCollaborator {
-  fun method(args: Map<String, Any>)
+  fun method(arg1: Int = 0, arg2: Int = 0)
 }
