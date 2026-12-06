@@ -7,6 +7,7 @@ plugins {
 dependencies {
   testImplementation(projects.spockkCore)
   testImplementation(gradleTestKit())
+  testImplementation(platform(libs.junit.bom))
   testImplementation(libs.junit.platform.testkit)
   testImplementation(libs.kotlin.compile.testing)
   testImplementation(libs.spock.junit4)
