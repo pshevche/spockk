@@ -1941,3 +1941,8 @@ status = "blocked"
 reason = "Needs the `combined` and `filter` block labels (https://github.com/pshevche/spockk/issues/793) and also the where-block local declarations from https://github.com/pshevche/spockk/issues/829, so keep this entry until both close"
 gap = "https://github.com/pshevche/spockk/issues/793"
 decided = "2026-10-26"
+
+[["org.spockframework.smoke.mock.MockingClosures#can mock call() method"]]
+status = "not-applicable"
+reason = "Exercises mocking the call() method of Groovy closures"
+decided = "2026-10-26"
