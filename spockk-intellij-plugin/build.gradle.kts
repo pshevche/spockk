@@ -23,6 +23,7 @@ dependencies {
   }
 
   testImplementation(libs.hamcrest)
+  testImplementation(platform(libs.junit.bom))
   testImplementation(libs.junit.jupiter)
 
   testRuntimeOnly(libs.junit4)
