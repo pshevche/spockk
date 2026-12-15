@@ -731,6 +731,61 @@ reason = "Spockk interactions have no wildcard target, so a 2 * _.run() interact
 gap = "https://github.com/pshevche/spockk/issues/1001"
 decided = "2026-11-02"
 
+[["org.spockframework.smoke.mock.GroovySpies#can call the real propertyMissing from an interaction"]]
+status = "not-applicable"
+reason = "Needs GroovySpy and Groovy's propertyMissing hook, which GroovySpy routes through the Groovy metaclass. Spockk has no GroovySpy equivalent, and Kotlin types have no propertyMissing"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#can read a missing property through propertyMissing"]]
+status = "not-applicable"
+reason = "Relies on Groovy's propertyMissing hook, invoked through the Groovy metaclass of a GroovySpy. Kotlin has no dynamic missing-property dispatch and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#can read and write a public field"]]
+status = "not-applicable"
+reason = "Tests Groovy property syntax on a public field going through GroovySpy's metaclass interception. Kotlin field access is statically bound, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#can read and write missing properties on a spied instance"]]
+status = "not-applicable"
+reason = "Relies on Groovy's propertyMissing hook on a GroovySpy of an instance. Kotlin has no dynamic missing-property dispatch and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#can stub missing properties without calling propertyMissing"]]
+status = "not-applicable"
+reason = "Stubs Groovy dynamic property access (spy.prop1 as getProp1()/setProp1()) that GroovySpy intercepts through the metaclass. Kotlin has no property-missing dispatch and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#can write a missing property through propertyMissing"]]
+status = "not-applicable"
+reason = "Relies on Groovy's propertyMissing hook, invoked through the Groovy metaclass of a GroovySpy. Kotlin has no dynamic missing-property dispatch and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#coerces the value when writing a property"]]
+status = "not-applicable"
+reason = "Depends on Groovy's dynamic coercion of a String to an enum on property assignment through GroovySpy. Kotlin assignments are statically typed with no such coercion, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#direct GroovyObject property access rethrows the original exception"]]
+status = "not-applicable"
+reason = "Calls GroovyObject.getProperty/setProperty directly on a GroovySpy. Kotlin types are not GroovyObjects, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#does not retry a final getter that throws"]]
+status = "not-applicable"
+reason = "Tests GroovySpy's property getter dispatch (GroovyObject.getProperty) not retrying a throwing final getter. Kotlin never goes through the Groovy metaclass, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#does not retry a final setter that throws"]]
+status = "not-applicable"
+reason = "Tests GroovySpy's property setter dispatch (GroovyObject.setProperty) not retrying a throwing final setter. Kotlin never goes through the Groovy metaclass, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
+[["org.spockframework.smoke.mock.GroovySpies#writing an unknown property throws MissingPropertyException"]]
+status = "not-applicable"
+reason = "Depends on Groovy's dynamic MissingPropertyException for unknown property writes on a GroovySpy. Kotlin rejects unknown properties at compile time, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-15"
+
 [["org.spockframework.smoke.mock.GroovySpiesThatAreGlobal#mock instance method"]]
 status = "not-applicable"
 reason = "GroovySpy(type, global: true) intercepts every instance of the type through Groovy's metaclass, which has no Kotlin or JVM equivalent"
