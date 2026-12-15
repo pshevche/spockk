@@ -4,8 +4,8 @@ excluded_classes = 81
 [upstream]
 repo = "spockframework/spock"
 ref = "master"
-sha = "5c555ac919bc2bdf75044ad330119e7600435387"
-generated_at = "2026-12-07T14:47:54Z"
+sha = "16fda0ec990aded53f8462ad17f657af496183f3"
+generated_at = "2026-12-14T20:30:11Z"
 
 ["org.spockframework.datapipes.DataPipesIteratorSpec"]
 path = "spock-specs/src/test/groovy/org/spockframework/datapipes/DataPipesIteratorSpec.groovy"
@@ -3061,7 +3061,18 @@ recipe = "smoke"
 area = "mocking"
 
 ["org.spockframework.smoke.mock.GroovySpies".features]
+"can read a missing property through propertyMissing" = "a7171e26"
+"can write a missing property through propertyMissing" = "9012b5e8"
+"can read and write missing properties on a spied instance" = "31ce03d0"
+"can stub missing properties without calling propertyMissing" = "e93ca960"
+"can call the real propertyMissing from an interaction" = "976a7f8a"
 "can spy on concrete instances" = "2439f3f4"
+"does not retry a final setter that throws" = "fee32797"
+"does not retry a final getter that throws" = "60f86f5a"
+"direct GroovyObject property access rethrows the original exception" = "5157ac76"
+"can read and write a public field" = "9bcf52e7"
+"coerces the value when writing a property" = "b8df8910"
+"writing an unknown property throws MissingPropertyException" = "a0a45837"
 "using >>_ does not call original method and produces stubbed value" = "4e55b68f"
 "spying on concrete instances can use partial mocking" = "32f4be93"
 "can spy on instances of classes with no default constructor" = "484e71d9"
@@ -3078,6 +3089,8 @@ area = "mocking"
 
 ["org.spockframework.smoke.mock.GroovySpiesThatAreGlobal".features]
 "mock instance method" = "0db73f66"
+"does not retry a final getter that throws" = "60f86f5a"
+"does not retry a final setter that throws" = "fee32797"
 "global mocking is undone before next method" = "a61c0c8c"
 "calls real method if call isn't mocked" = "6451dfab"
 "calls real method if mocked call provides no result" = "e7f4bfd1"
