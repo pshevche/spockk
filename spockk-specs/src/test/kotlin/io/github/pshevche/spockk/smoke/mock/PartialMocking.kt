@@ -48,13 +48,13 @@ class PartialMocking : Specification() {
     2 * persister.store("msg")
   }
 
-  open class MessagePersister {
-    open fun receive(msg: String) {
+  class MessagePersister {
+    fun receive(msg: String) {
       if (isStorable(msg)) store(msg)
     }
 
-    open fun isStorable(msg: Any?): Boolean = true
+    fun isStorable(msg: Any?): Boolean = true
 
-    open fun store(msg: String) {}
+    fun store(msg: String) {}
   }
 }
