@@ -24,7 +24,7 @@ import io.github.pshevche.spockk.lang.returns
 import spock.lang.PendingFeature
 import spock.lang.Specification
 
-class JavaMocksDefaultBehavior : Specification() {
+class MocksDefaultBehavior : Specification() {
 
   @MigratedFrom("org.spockframework.smoke.mock.JavaMocksDefaultBehavior#by default, a mock is only equal to itself")
   fun `by default, a mock is only equal to itself`() {
@@ -33,14 +33,14 @@ class JavaMocksDefaultBehavior : Specification() {
     val mockOfDifferentType = Mock(Bar::class.java)
 
     expect
+    mock === mock
+    mock !== anotherMockOfSameType
+    mock !== mockOfDifferentType
+
+    and
     mock == mock
     mock != anotherMockOfSameType
     mock != mockOfDifferentType
-
-    and
-    mock.equals(mock)
-    !mock.equals(anotherMockOfSameType)
-    !mock.equals(mockOfDifferentType)
   }
 
   @MigratedFrom(
@@ -52,14 +52,14 @@ class JavaMocksDefaultBehavior : Specification() {
     val mockOfDifferentType = Mock(Qux::class.java)
 
     expect
+    mock === mock
+    mock !== anotherMockOfSameType
+    mock !== mockOfDifferentType
+
+    and
     mock == mock
     mock != anotherMockOfSameType
     mock != mockOfDifferentType
-
-    and
-    mock.equals(mock)
-    !mock.equals(anotherMockOfSameType)
-    !mock.equals(mockOfDifferentType)
   }
 
   @MigratedFrom(
@@ -96,9 +96,9 @@ class JavaMocksDefaultBehavior : Specification() {
     }
 
     expect
-    !foo.equals(foo)
-    foo.equals(bar)
-    !bar.equals(bar)
+    foo != foo
+    foo == bar
+    bar != bar
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1001")
