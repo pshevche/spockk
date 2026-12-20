@@ -20,9 +20,11 @@ import io.github.pshevche.spockk.compilation.ir.addMemberFunction
 import io.github.pshevche.spockk.compilation.ir.irGetThis
 import io.github.pshevche.spockk.compilation.ir.makeMutable
 import io.github.pshevche.spockk.compilation.ir.makePrivate
+import io.github.pshevche.spockk.compilation.ir.makeProtected
 import io.github.pshevche.spockk.compilation.shared.SpockkTransformationContext.FieldContext
 import io.github.pshevche.spockk.compilation.transformer.InternalIdentifiers
 import io.github.pshevche.spockk.compilation.transformer.ir.SpockkIrRewriterContext
+import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.builders.irBlockBody
 import org.jetbrains.kotlin.ir.builders.irCall
 import org.jetbrains.kotlin.ir.builders.irGet
@@ -94,13 +96,20 @@ internal class ValFieldStrategy(
     state.onFieldGetterCreated(originalFieldSymbol, getter)
   }
 
-  // Make private var (remove final, change visibility)
+  // Keep the backing field private; inheritable specs need protected accessors for subclasses.
   private fun updateModifiers(field: IrField, property: IrProperty) {
     field.makePrivate()
-    property.makePrivate()
+    if (spec.isInheritable()) {
+      property.makeProtected()
+    } else {
+      property.makePrivate()
+    }
     field.makeMutable()
     property.makeMutable()
   }
+
+  private fun IrClass.isInheritable(): Boolean =
+    modality == Modality.OPEN || modality == Modality.ABSTRACT || modality == Modality.SEALED
 
   // Rename field and property to the Spock-internal name
   private fun rename(

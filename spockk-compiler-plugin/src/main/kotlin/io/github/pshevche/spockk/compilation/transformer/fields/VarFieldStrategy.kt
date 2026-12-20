@@ -15,8 +15,10 @@
 package io.github.pshevche.spockk.compilation.transformer.fields
 
 import io.github.pshevche.spockk.compilation.ir.makePrivate
+import io.github.pshevche.spockk.compilation.ir.makeProtected
 import io.github.pshevche.spockk.compilation.shared.SpockkTransformationContext.FieldContext
 import io.github.pshevche.spockk.compilation.transformer.ir.SpockkIrRewriterContext
+import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrProperty
 
@@ -38,7 +40,11 @@ internal class VarFieldStrategy(
 
     annotateField(field, property, fieldCtx)
     field.makePrivate()
-    property.makePrivate()
+    if (spec.isInheritable()) {
+      property.makeProtected()
+    } else {
+      property.makePrivate()
+    }
 
     if (fieldCtx.hasInitializer && !fieldCtx.isLateinit) {
       moveFieldInitializerForInstanceField(field, property)
@@ -47,4 +53,7 @@ internal class VarFieldStrategy(
       property.getter?.let { state.onGetterTypeUpdated(it.symbol, it.returnType) }
     }
   }
+
+  private fun IrClass.isInheritable(): Boolean =
+    modality == Modality.OPEN || modality == Modality.ABSTRACT || modality == Modality.SEALED
 }
