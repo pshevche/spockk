@@ -2155,3 +2155,15 @@ decided = "2026-10-31"
 status = "not-applicable"
 reason = "The spec exercises Groovy-specific behavior that doesn't translate into plain Kotlin"
 decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.OverlappingInteractions#invocations are spread over overlapping interactions"]]
+status = "blocked"
+reason = "Upstream uses the negated argument constraint `!0`; Spockk's interaction DSL only has any() and literal equality, so the Kotlin equivalent cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/780"
+decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.OverlappingInteractions#invocations are spread over overlapping ordered interactions"]]
+status = "blocked"
+reason = "Upstream uses the negated argument constraint `!0`; Spockk's interaction DSL only has any() and literal equality, so the Kotlin equivalent cannot be written"
+gap = "https://github.com/pshevche/spockk/issues/780"
+decided = "2026-11-02"
