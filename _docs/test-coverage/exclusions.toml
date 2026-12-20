@@ -916,6 +916,16 @@ status = "not-applicable"
 reason = "GroovySpy(type, global: true) intercepts every instance of the type through Groovy's metaclass, which has no Kotlin or JVM equivalent; the feature asserts Groovy's MissingPropertyException and property resolution"
 decided = "2026-10-31"
 
+[["org.spockframework.smoke.mock.GroovySpiesThatAreGlobal#does not retry a final getter that throws"]]
+status = "not-applicable"
+reason = "Tests GroovySpy(global: true) property getter dispatch (GroovyObject.getProperty) not retrying a throwing final getter. Kotlin never goes through the Groovy metaclass, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-16"
+
+[["org.spockframework.smoke.mock.GroovySpiesThatAreGlobal#does not retry a final setter that throws"]]
+status = "not-applicable"
+reason = "Tests GroovySpy(global: true) property setter dispatch (GroovyObject.setProperty) not retrying a throwing final setter. Kotlin never goes through the Groovy metaclass, and Spockk has no GroovySpy equivalent"
+decided = "2026-12-16"
+
 [["org.spockframework.smoke.mock.GroovyMocksForGroovyClasses#physical method"]]
 status = "not-applicable"
 reason = "GroovyMock exists to create mocks with Groovy metaclass dispatch. Kotlin types never go through Groovy's metaclass, and Spockk has no GroovyMock equivalent"
