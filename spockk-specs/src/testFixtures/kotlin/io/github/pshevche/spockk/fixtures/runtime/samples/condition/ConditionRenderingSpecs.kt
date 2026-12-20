@@ -18,7 +18,9 @@ import io.github.pshevche.spockk.lang.expect
 import io.github.pshevche.spockk.lang.verify
 import io.github.pshevche.spockk.lang.verifyAll
 import io.github.pshevche.spockk.lang.verifyEach
+import org.hamcrest.CoreMatchers.equalTo
 import spock.lang.Specification
+import spock.util.matcher.HamcrestSupport.that
 
 class SimpleComparisonSpec : Specification() {
   fun `test`() {
@@ -472,5 +474,13 @@ class SetContainingSpec : Specification() {
     val b = (10..15).toSet()
     expect
     a == b
+  }
+}
+
+class MatcherLongSyntaxSpec : Specification() {
+  fun `test`() {
+    val x = 42
+    expect
+    that(x, equalTo(43))
   }
 }
