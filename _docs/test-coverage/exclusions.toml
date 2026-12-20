@@ -2354,4 +2354,158 @@ decided = "2026-12-20"
 [["org.spockframework.runtime.GroovyRuntimeUtilSpec#GroovyRuntimeUtil.#method unwraps InvokerInvocationException"]]
 status = "not-applicable"
 reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock declared method"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock declared property that is read with property syntax"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock declared property that is written with property syntax"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock declared property that is read with method syntax"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock declared property that is written with method syntax"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock call to GroovyObject.getProperty Groovy 2&3"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock call to GroovyObject.getProperty Groovy >=4.0.7"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock call to GroovyObject.setProperty"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock call to GroovyObject.invokeMethod"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#mock call to GroovyObject.setMetaClass"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#call to GroovyObject.getMetaClass returns meta class for mocked type"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#cannot mock call to GroovyObject.getMetaClass"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#cannot mock GDK method"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#dynamic methods are considered to not exist"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#cannot mock GDK property"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#dynamic properties are considered to not exist"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#test setter on interface"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#test getter on interface"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#test setter on abstract"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#test getter on abstract"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#test setter on concrete"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#test getter on concrete"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Mock object boolean (is) accessor via dot-notation"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Mock object boolean (get) accessor via dot-notation"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Mock object boolean (get + is) accessor via dot-notation (Groovy 2&3)"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Mock object boolean (get + is) accessor via dot-notation (Groovy 4)"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Real object boolean (get + is) accessor via dot-notation (Groovy 2&3)"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Real object boolean (get + is) accessor via dot-notation (Groovy 4)"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Mock object non-boolean (get + is) accessor via dot-notation"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Mock object non-boolean (is) pseudo accessor via dot-notation"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.JavaMocksForGroovyClasses#Mock object boolean accessor via method"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific behavior"
 decided = "2026-12-20"
