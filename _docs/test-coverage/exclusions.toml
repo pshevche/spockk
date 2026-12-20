@@ -2300,3 +2300,58 @@ decided = "2026-12-20"
 status = "not-applicable"
 reason = "The spec exercises a Groovy-specific GroovyMock API"
 decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#getterMethodToPropertyName"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#propertyToGetterMethodName"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#propertyToSetterMethodName"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#propertyToBooleanGetterMethodName"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#coerce"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#coercing to primitive type has same effect as coercing to wrapper type (and doesn't blow up)"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#coerce to first successful candidate type"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#coerce with empty types throws IllegalArgumentException"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#instantiate closure"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#asArgumentList"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
+
+[["org.spockframework.runtime.GroovyRuntimeUtilSpec#GroovyRuntimeUtil.#method unwraps InvokerInvocationException"]]
+status = "not-applicable"
+reason = "The spec exercises an internal Groovy-specific utility of the Spock framework"
+decided = "2026-12-20"
