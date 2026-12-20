@@ -18,13 +18,13 @@ package io.github.pshevche.spockk.compilation.transformer.fields
 
 import io.github.pshevche.spockk.compilation.ir.addMemberFunction
 import io.github.pshevche.spockk.compilation.ir.irGetThis
+import io.github.pshevche.spockk.compilation.ir.isInheritable
 import io.github.pshevche.spockk.compilation.ir.makeMutable
 import io.github.pshevche.spockk.compilation.ir.makePrivate
 import io.github.pshevche.spockk.compilation.ir.makeProtected
 import io.github.pshevche.spockk.compilation.shared.SpockkTransformationContext.FieldContext
 import io.github.pshevche.spockk.compilation.transformer.InternalIdentifiers
 import io.github.pshevche.spockk.compilation.transformer.ir.SpockkIrRewriterContext
-import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.builders.irBlockBody
 import org.jetbrains.kotlin.ir.builders.irCall
 import org.jetbrains.kotlin.ir.builders.irGet
@@ -107,9 +107,6 @@ internal class ValFieldStrategy(
     field.makeMutable()
     property.makeMutable()
   }
-
-  private fun IrClass.isInheritable(): Boolean =
-    modality == Modality.OPEN || modality == Modality.ABSTRACT || modality == Modality.SEALED
 
   // Rename field and property to the Spock-internal name
   private fun rename(

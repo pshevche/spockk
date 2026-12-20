@@ -16,22 +16,22 @@ package io.github.pshevche.spockk.smoke.mock
 
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.lang.expect
-import spock.lang.PendingFeature
 import spock.lang.Specification
 
 class ValidMockCreationInDerivedClass : ValidMockCreationInDerivedClassBase() {
 
   var map: Map<*, *> = Mock(Map::class.java)
 
-  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1040")
   @MigratedFrom("org.spockframework.smoke.mock.ValidMockCreationInDerivedClass#all mocks have been created")
   fun `all mocks have been created`() {
     expect
     list is List<*>
     map is Map<*, *>
+    set is Set<*>
   }
 }
 
 abstract class ValidMockCreationInDerivedClassBase : Specification() {
   var list: List<*> = Mock(List::class.java)
+  val set: Set<*> = Mock(Set::class.java)
 }
