@@ -2125,3 +2125,33 @@ status = "blocked"
 reason = "A lambda-taking call as the whole implicit condition crashes the Kotlin compiler with a StackOverflowError during IR lowering"
 gap = "https://github.com/pshevche/spockk/issues/819"
 decided = "2026-10-27"
+
+[["org.spockframework.smoke.mock.GroovyMockPropertySpec#Class with propertyMissing() works normally"]]
+status = "not-applicable"
+reason = "The spec exercises Groovy-specific behavior that doesn't translate into plain Kotlin"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMockPropertySpec#Class with propertyMissing() setter works normally"]]
+status = "not-applicable"
+reason = "The spec exercises Groovy-specific behavior that doesn't translate into plain Kotlin"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMockPropertySpec#Spy on property getter"]]
+status = "not-applicable"
+reason = "The spec exercises Groovy-specific behavior that doesn't translate into plain Kotlin"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.GroovyMockPropertySpec#Spy on property getter method"]]
+status = "not-applicable"
+reason = "The spec exercises Groovy-specific behavior that doesn't translate into plain Kotlin"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.GroovyMockPropertySpec#Spy on property setter"]]
+status = "not-applicable"
+reason = "The spec exercises Groovy-specific behavior that doesn't translate into plain Kotlin"
+decided = "2026-10-31"
+
+[["org.spockframework.smoke.mock.GroovyMockPropertySpec#Spy on property setter method"]]
+status = "not-applicable"
+reason = "The spec exercises Groovy-specific behavior that doesn't translate into plain Kotlin"
+decided = "2026-10-31"
