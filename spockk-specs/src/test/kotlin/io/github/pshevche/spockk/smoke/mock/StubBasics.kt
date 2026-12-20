@@ -23,7 +23,7 @@ import io.github.pshevche.spockk.lang.`when`
 import spock.lang.PendingFeature
 import spock.lang.Specification
 
-class JavaStubBasics : Specification() {
+class StubBasics : Specification() {
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/693")
   @MigratedFrom("org.spockframework.smoke.mock.JavaStubBasics#can stub interface")

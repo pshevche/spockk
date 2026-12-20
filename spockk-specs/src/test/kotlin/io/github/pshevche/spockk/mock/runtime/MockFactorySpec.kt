@@ -25,7 +25,7 @@ import org.spockframework.mock.runtime.JavaMockFactory
 import org.spockframework.mock.runtime.MockConfiguration
 import spock.lang.Specification
 
-class JavaMockFactorySpec : Specification() {
+class MockFactorySpec : Specification() {
 
   private val factory = JavaMockFactory()
 
