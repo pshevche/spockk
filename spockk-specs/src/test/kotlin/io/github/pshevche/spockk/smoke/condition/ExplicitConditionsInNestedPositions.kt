@@ -15,9 +15,9 @@
 package io.github.pshevche.spockk.smoke.condition
 
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
-import io.github.pshevche.spockk.lang.then
-import io.github.pshevche.spockk.lang.`when`
+import io.github.pshevche.spockk.lang.expect
 import org.spockframework.runtime.ConditionNotSatisfiedError
+import spock.lang.FailsWith
 import spock.lang.PendingFeature
 import spock.lang.Specification
 
@@ -25,31 +25,25 @@ class ExplicitConditionsInNestedPositions : Specification() {
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/326")
   @MigratedFrom("org.spockframework.smoke.condition.ExplicitConditionsInNestedPositions#in for loop")
+  @FailsWith(ConditionNotSatisfiedError::class)
   fun `in for loop`() {
-    `when`
+    expect
     for (i in 1..3) assert(false)
-
-    then
-    thrown(ConditionNotSatisfiedError::class.java)
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/326")
   @MigratedFrom("org.spockframework.smoke.condition.ExplicitConditionsInNestedPositions#in closure")
-  fun `in closure`() {
-    `when`
+  @FailsWith(ConditionNotSatisfiedError::class)
+  fun `in lambda`() {
+    expect
     listOf(1, 2, 3).forEach { assert(false) }
-
-    then
-    thrown(ConditionNotSatisfiedError::class.java)
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/859")
   @MigratedFrom("org.spockframework.smoke.condition.ExplicitConditionsInNestedPositions#in void method in expect block")
+  @FailsWith(ConditionNotSatisfiedError::class)
   fun `in void method in expect block`() {
-    `when`
+    expect
     listOf(1, 2, 3).forEach { assert(false) }
-
-    then
-    thrown(ConditionNotSatisfiedError::class.java)
   }
 }
