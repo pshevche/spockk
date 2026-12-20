@@ -34,6 +34,7 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ListValueSpe
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.LogicalAndSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.LogicalOrSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MapValueSpec
+import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MatcherLongSyntaxSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MultiLineStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.MultiLineToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.NestedVerifyInVerifyAllSpec
@@ -58,6 +59,7 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.VerifyAllPro
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.VerifyEachPropertyAccessSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.VerifyPropertyAccessSpec
 import io.github.pshevche.spockk.lang.expect
+import spock.lang.PendingFeature
 import spock.lang.Specification
 
 class ConditionRenderingTest : Specification() {
@@ -672,6 +674,24 @@ class ConditionRenderingTest : Specification() {
       || extra: [5, 6, 7, 8, 9, 16, 17, 18, 19, 20]
       |[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
       |
+      """.trimMargin()
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/875")
+  @MigratedFrom("org.spockframework.smoke.condition.MatcherConditionRendering#long syntax")
+  fun `long syntax`() {
+    expect
+    failureMessage(MatcherLongSyntaxSpec::class) ==
+      """
+      |Condition not satisfied:
+      |
+      |that(x, equalTo(43))
+      ||    |
+      ||    42
+      |false
+      |
+      |Expected: <43>
+      |     but: was <42>
       """.trimMargin()
   }
 }

@@ -7,6 +7,7 @@ plugins {
 dependencies {
   testImplementation(projects.spockkCore)
   testImplementation(gradleTestKit())
+  testImplementation(platform(libs.junit.bom))
   testImplementation(libs.junit.platform.testkit)
   testImplementation(libs.kotlin.compile.testing)
   testImplementation(libs.spock.junit4)
@@ -21,6 +22,7 @@ dependencies {
   testFixturesImplementation(libs.junit.platform.testkit)
   testFixturesImplementation(libs.kotlin.compile.testing)
   testFixturesImplementation(libs.spock)
+  testFixturesImplementation(libs.hamcrest)
 }
 
 tasks.test {
