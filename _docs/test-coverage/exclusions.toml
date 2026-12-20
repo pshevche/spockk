@@ -2215,3 +2215,88 @@ status = "blocked"
 reason = "Needs expect: followed by when:/then: blocks. Spockk's block-order validator only allows 'and'/'cleanup'/'where' after 'expect:', even though real Spock allows a following WHEN"
 gap = "https://github.com/pshevche/spockk/issues/665"
 decided = "2026-10-14"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#physical method"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#dynamic method"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#DGM method"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#get physical property"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#get dynamic property"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#get DGM property"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#set physical property"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#set dynamic property"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#set DGM property"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Mock global interface is not supported"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Boolean is getters shall be mockable"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Boolean boxed is getters Groovy >=4 semantic check"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Boolean boxed is getters Groovy <= 3 semantic check"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Boolean boxed is getters is not mockable Groovy >= 4"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Boolean boxed is getters shall be mockable Groovy <= 3"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Boolean get getters shall be mockable"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
+
+[["org.spockframework.smoke.mock.GroovyMocksForInterfaces#Boolean boxed get getters shall be mockable"]]
+status = "not-applicable"
+reason = "The spec exercises a Groovy-specific GroovyMock API"
+decided = "2026-12-20"
