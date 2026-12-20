@@ -16,8 +16,6 @@ package io.github.pshevche.spockk.smoke.mock
 
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.lang.Spy
-import io.github.pshevche.spockk.lang.any
-import io.github.pshevche.spockk.lang.returns
 import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.times
 import io.github.pshevche.spockk.lang.`when`
@@ -36,20 +34,6 @@ class PartialMocking : Specification() {
 
     then
     1 * persister.store("msg")
-  }
-
-  @MigratedFrom("org.spockframework.smoke.mock.PartialMocking#can stub method on same object")
-  fun `can stub method on same object`() {
-    // Upstream spies on the class; Spockk has no Spy(type) { } overload yet (#935).
-    val persister = Spy(MessagePersister()) {
-      isStorable(any()) returns false
-    }
-
-    `when`
-    persister.receive("msg")
-
-    then
-    0 * persister.store("msg")
   }
 
   @FailsWith(TooFewInvocationsError::class)

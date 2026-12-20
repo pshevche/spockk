@@ -2172,3 +2172,9 @@ decided = "2026-11-02"
 status = "not-applicable"
 reason = "Upstream names a private method in a Spy stub and relies on Groovy ignoring access modifiers, so the stub silently never applies. Kotlin cannot reference a private member from the interaction, so there is nothing to express"
 decided = "2026-11-02"
+
+[["org.spockframework.smoke.mock.PartialMocking#can stub method on same object"]]
+status = "blocked"
+reason = "Needs the Spy(type) { ... } builder overload to stub isStorable on a spied class, which Spockk does not provide yet"
+gap = "https://github.com/pshevche/spockk/issues/935"
+decided = "2026-12-20"
