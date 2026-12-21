@@ -14,7 +14,9 @@
 
 package io.github.pshevche.spockk.compilation.transformer.fields
 
+import io.github.pshevche.spockk.compilation.ir.isInheritable
 import io.github.pshevche.spockk.compilation.ir.makePrivate
+import io.github.pshevche.spockk.compilation.ir.makeProtected
 import io.github.pshevche.spockk.compilation.shared.SpockkTransformationContext.FieldContext
 import io.github.pshevche.spockk.compilation.transformer.ir.SpockkIrRewriterContext
 import org.jetbrains.kotlin.ir.declarations.IrClass
@@ -38,7 +40,11 @@ internal class VarFieldStrategy(
 
     annotateField(field, property, fieldCtx)
     field.makePrivate()
-    property.makePrivate()
+    if (spec.isInheritable()) {
+      property.makeProtected()
+    } else {
+      property.makePrivate()
+    }
 
     if (fieldCtx.hasInitializer && !fieldCtx.isLateinit) {
       moveFieldInitializerForInstanceField(field, property)
