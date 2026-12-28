@@ -12,19 +12,23 @@
  * limitations under the License.
  */
 
-package io.github.pshevche.spockk.runtime
+package io.github.pshevche.spockk.smoke
 
+import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.fixtures.runtime.EngineTestKitUtils.execute
 import io.github.pshevche.spockk.fixtures.runtime.samples.fields.SharedFieldAccessFromSubclass
+import io.github.pshevche.spockk.fixtures.runtime.samples.fields.SharedFieldDollarName
 import io.github.pshevche.spockk.fixtures.runtime.samples.fields.SharedFieldTypeCompatibility
 import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.`when`
 import org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
+import spock.lang.PendingFeature
 import spock.lang.Specification
 
-class SharedFieldsRuntimeTest : Specification() {
+class SharedFields : Specification() {
 
-  fun `shared field can be accessed from subclass`() {
+  @MigratedFrom("org.spockframework.smoke.SharedFields#can be accessed from subclass")
+  fun `can be accessed from subclass`() {
     `when`
     val events = execute(selectClass(SharedFieldAccessFromSubclass::class.java))
 
@@ -32,7 +36,20 @@ class SharedFieldsRuntimeTest : Specification() {
     events.assertStatistics { it.started(1).succeeded(1) }
   }
 
-  fun `shared field getters and setters use declared type`() {
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/797")
+  @MigratedFrom("org.spockframework.smoke.SharedFields#can have name that starts with $")
+  fun `can have name that starts with $`() {
+    `when`
+    val events = execute(selectClass(SharedFieldDollarName::class.java))
+
+    then
+    events.assertStatistics { it.started(3).succeeded(3) }
+  }
+
+  @MigratedFrom(
+    "org.spockframework.smoke.SharedFields#getters and setters generated for shared fields use the declared type of the field"
+  )
+  fun `getters and setters generated for shared fields use the declared type of the field`() {
     `when`
     val events = execute(selectClass(SharedFieldTypeCompatibility::class.java))
 
