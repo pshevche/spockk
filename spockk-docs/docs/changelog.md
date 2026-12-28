@@ -7,6 +7,13 @@ title: Changelog
 
 # Changelog
 
+## v0.7.0
+
+- [Core] Added support for Kotlin 2.5.0
+- [Core] Keep inherited mock field accessors accessible from derived specs
+- [Core] Updated bundled Spock to 2.5 (Groovy 6)
+- Regular dependency management
+
 ## v0.6.0
 
 - [Core] Support interaction-based testing: Mock/Stub/Spy verification and stubbing syntax
