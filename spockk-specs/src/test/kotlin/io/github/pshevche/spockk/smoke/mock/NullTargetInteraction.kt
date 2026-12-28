@@ -36,10 +36,10 @@ class NullTargetInteraction : Specification() {
   @MigratedFrom("org.spockframework.smoke.mock.NullTargetInteraction#interaction on null target throws InvalidSpecException")
   fun `interaction on null target throws InvalidSpecException`() {
     given
-    val nullObj = nullGreeter()
+    val nullObj: Any? = null
 
     `when`
-    nullObj.getUsername() returns ""
+    nullObj?.toString() returns ""
 
     then
     val ex = thrown(InvalidSpecException::class.java)
@@ -52,10 +52,10 @@ class NullTargetInteraction : Specification() {
   )
   fun `required interaction on null target throws InvalidSpecException`() {
     given
-    val nullObj = nullGreeter()
+    val nullList: List<*>? = null
 
     `when`
-    1 * nullObj.getUsername()
+    1 * nullList?.size
 
     then
     val ex = thrown(InvalidSpecException::class.java)
@@ -66,13 +66,13 @@ class NullTargetInteraction : Specification() {
   @MigratedFrom("org.spockframework.smoke.mock.NullTargetInteraction#interaction on real mock is still accepted")
   fun `interaction on real mock is still accepted`() {
     given
-    val greeter = Mock(Greeter::class.java)
+    val list = Mock(List::class.java)
 
     `when`
-    greeter.getUsername() returns ""
+    list.size returns 0
 
     then
     notThrown(InvalidSpecException::class.java)
-    greeter.getUsername() == ""
+    list.size == 0
   }
 }
