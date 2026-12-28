@@ -60,5 +60,6 @@ class SpockkKotlinCompatibilityTest : Specification() {
     KotlinVersions.V2_1_21 ; GradleVersions.V8_12_1
     KotlinVersions.V2_2_21 ; GradleVersions.V8_14_5
     KotlinVersions.V2_3_21 ; GradleVersions.V9_3_1
+    KotlinVersions.V2_4_21 ; GradleVersions.V9_7_0
   }
 }
