@@ -2545,3 +2545,32 @@ decided = "2026-11-01"
 status = "not-applicable"
 reason = "`Mock(1)` is rejected by the Kotlin compiler (no matching overload), where Groovy fails at runtime with MissingMethodException"
 decided = "2026-11-01"
+[["org.spockframework.smoke.SetupBlocks#explicit"]]
+status = "blocked"
+reason = "The block-order validator rejects a feature that ends after setup, which Spock accepts"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-25"
+
+[["org.spockframework.smoke.SetupBlocks#implicit and explicit"]]
+status = "blocked"
+reason = "The block-order validator rejects a feature that ends after setup, which Spock accepts"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-25"
+
+[["org.spockframework.smoke.SetupBlocks#named"]]
+status = "blocked"
+reason = "The block-order validator rejects a feature that ends after setup, which Spock accepts"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-25"
+
+[["org.spockframework.smoke.SetupBlocks#and-ed"]]
+status = "blocked"
+reason = "The block-order validator rejects a feature that ends after setup, which Spock accepts"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-25"
+
+[["org.spockframework.smoke.SetupBlocks#full house"]]
+status = "blocked"
+reason = "The block-order validator rejects a feature that ends after setup, which Spock accepts"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-25"

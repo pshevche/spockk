@@ -546,6 +546,7 @@ class FeatureBlockStructureValidationTest : Specification() {
     )
   }
 
+  @MigratedFrom("org.spockframework.smoke.SetupBlocks#consecutive setup's")
   fun `rejects invalid block sequences (consecutive setup blocks)`() {
     `when`
     val result =
@@ -569,6 +570,34 @@ class FeatureBlockStructureValidationTest : Specification() {
     !result.isSuccess()
     result.compilation.messages.contains(
       "Expected to find one of spockk blocks ['and', 'when', 'expect'], but encountered 'setup'"
+    )
+    result.compilation.messages.contains("Spec.kt:6:")
+  }
+
+  @MigratedFrom("org.spockframework.smoke.SetupBlocks#multiple setup's")
+  fun `multiple setup's`() {
+    `when`
+    val result =
+      transform(
+        specWithFeatureBody(
+          """
+                io.github.pshevche.spockk.lang.setup
+                val a = 1
+
+                io.github.pshevche.spockk.lang.expect
+                assert(true)
+
+                io.github.pshevche.spockk.lang.setup
+                val b = 2
+                """
+            .trimIndent()
+        )
+      )
+
+    then
+    !result.isSuccess()
+    result.compilation.messages.contains(
+      "Expected to find one of spockk blocks ['and', 'cleanup', 'where'], but encountered 'setup'"
     )
   }
 
