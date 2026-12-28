@@ -65,10 +65,10 @@ class SnapshotterSpec : Specification() {
     loaded == value
 
     where
-    scenario ; value
-    "single line" ; "some simple value"
-    "with newlines at beginning and end" ; "\nsome simple value\n"
-    "with newlines at beginning and end and in between" ; "\nsome\nsimple\nvalue\n"
+    scenario                                                     ; value
+    "single line"                                                ; "some simple value"
+    "with newlines at beginning and end"                         ; "\nsome simple value\n"
+    "with newlines at beginning and end and in between"          ; "\nsome\nsimple\nvalue\n"
     "with multiple newlines at beginning and end and in between" ; "\n\nsome\n\n\nsimple\n\n\n\nvalue\n\n"
   }
 
