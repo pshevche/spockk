@@ -15,6 +15,9 @@ dependencies {
 
   testRuntimeOnly(libs.junit.platform.launcher)
   testRuntimeOnly(libs.mockito)
+  // Spock's mock maker needs Objenesis for classes without a no-arg constructor;
+  // Mockito stopped depending on it in 5.25.
+  testRuntimeOnly(libs.objenesis)
 
   testImplementation(libs.kotlin.stdlib)
   testFixturesImplementation(libs.kotlin.stdlib)
