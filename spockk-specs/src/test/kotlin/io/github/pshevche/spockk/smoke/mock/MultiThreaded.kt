@@ -37,15 +37,15 @@ class MultiThreaded : Specification() {
     val latch1 = CountDownLatch(1)
     val latch2 = CountDownLatch(1)
     val latch3 = CountDownLatch(2)
-    val aList = Mock(java.util.List::class.java)
+    val aList = Mock(List::class.java)
 
     `when`
     thread {
-      aList.get(0)
+      aList[0]
       latch3.countDown()
     }
     thread {
-      aList.get(0)
+      aList[0]
       latch3.countDown()
     }
     assert(latch1.await(30, SECONDS))
@@ -54,12 +54,12 @@ class MultiThreaded : Specification() {
     then
     latch3.await(10, SECONDS)
 
-    1 * aList.get(any()) did {
+    1 * aList[any()] did {
       latch1.countDown()
       assert(latch2.await(10, SECONDS))
     }
 
-    1 * aList.get(any()) did {
+    1 * aList[any()] did {
       latch2.countDown()
       assert(latch1.await(10, SECONDS))
     }
