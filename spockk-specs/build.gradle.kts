@@ -16,6 +16,8 @@ dependencies {
   testRuntimeOnly(libs.junit.platform.launcher)
   testRuntimeOnly(libs.mockito)
 
+  testImplementation(libs.kotlin.stdlib)
+  testFixturesImplementation(libs.kotlin.stdlib)
   testFixturesImplementation(projects.spockkCompilerPlugin)
   testFixturesImplementation(projects.spockkCore)
   testFixturesImplementation(gradleTestKit())
