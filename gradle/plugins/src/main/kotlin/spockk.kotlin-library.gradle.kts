@@ -16,6 +16,13 @@ java {
   }
 }
 
+kotlin {
+  compilerOptions {
+    // Keep emitted metadata readable by the oldest supported Kotlin compiler.
+    freeCompilerArgs.add("-Xmetadata-version=2.3.0")
+  }
+}
+
 detekt {
   config.from(rootProject.layout.projectDirectory.file("gradle/config/detekt.yml"))
 }

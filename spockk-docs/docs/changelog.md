@@ -10,6 +10,7 @@ title: Changelog
 ## v0.7.0
 
 - [Core] Added support for Kotlin 2.5.0
+- [Core] Dropped support for Kotlin 2.0, 2.1, and 2.2; Kotlin 2.3.0 or newer is required
 - [Core] Keep inherited mock field accessors accessible from derived specs
 - [Core] Updated bundled Spock to 2.5 (Groovy 6)
 - Regular dependency management

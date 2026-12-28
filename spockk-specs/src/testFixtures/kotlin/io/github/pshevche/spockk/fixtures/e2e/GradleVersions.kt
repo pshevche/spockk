@@ -17,9 +17,6 @@ package io.github.pshevche.spockk.fixtures.e2e
 import org.gradle.util.GradleVersion
 
 object GradleVersions {
-  val V8_8: GradleVersion = GradleVersion.version("8.8")
-  val V8_12_1: GradleVersion = GradleVersion.version("8.12.1")
-  val V8_14_5: GradleVersion = GradleVersion.version("8.14.5")
   val V9_3_1: GradleVersion = GradleVersion.version("9.3.1")
   val V9_7_0: GradleVersion = GradleVersion.version("9.7.0")
 }
