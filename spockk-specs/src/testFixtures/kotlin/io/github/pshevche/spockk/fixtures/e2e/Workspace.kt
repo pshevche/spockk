@@ -69,8 +69,8 @@ class Workspace {
       """
             pluginManagement {
                 repositories {
-                    gradlePluginPortal()
                     ${repoUnderTest("gradlePluginRepo")}
+                    gradlePluginPortal()
                 }
             }
             """
@@ -79,10 +79,10 @@ class Workspace {
     buildFile.writeText(
       """
             repositories {
-                maven("https://maven-central.storage-download.googleapis.com/maven2/")
-                mavenCentral()
                 ${repoUnderTest("compilerPluginRepo")}
                 ${repoUnderTest("coreRepo")}
+                maven("https://maven-central.storage-download.googleapis.com/maven2/")
+                mavenCentral()
             }
             """
         .trimIndent()

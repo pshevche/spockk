@@ -7,7 +7,10 @@ plugins {
   id("spockk.kotlin-library")
 }
 
-dependencies { implementation(kotlin("gradle-plugin-api")) }
+dependencies {
+  compileOnly(kotlin("gradle-plugin-api"))
+  compileOnly(libs.kotlin.stdlib)
+}
 
 gradlePlugin {
   plugins.create("spockk") {
