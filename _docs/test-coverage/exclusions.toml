@@ -2931,3 +2931,177 @@ status = "blocked"
 reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
 gap = "https://github.com/pshevche/spockk/issues/1176"
 decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#fails directly when referencing an unknown property"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#fails directly when referencing an unknown variable"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#fails directly when throwing an arbitrary exception"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#spec usage with true"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#spec usage with unqualified static method access"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#spec usage with unqualified static field access"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#spec usage with shared field access"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#spec usage with instance field access"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#spec usage with false"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#ignored spec contains custom message"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#fails if condition cannot be instantiated"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#@Requires provides condition access to Specification instance shared fields"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#@Requires provides condition access to Specification shared fields"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#@Requires provides condition access to Specification instance fields"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#@Requires provides condition access to static Specification fields"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#Requires can be configured to be inherited"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#runs feature if precondition is satisfied"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#skips feature if precondition is not satisfied"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#provides OS information"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#provides JVM information"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#provides access to environment variables"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#provides access to system properties"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#can use closure argument for an easy option to typecast and use IDE support"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#can evaluate for single iterations if data variables are accessed"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#can skip data providers completely if no data variables are accessed"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#can skip data providers completely if no data variables are accessed by checking a `shared.` field"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#allows determinate use of multiple filters"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#feature is ignored if at least one Requires annotation is false"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.RequiresExtension#feature is not ignored if all Requires annotations are true"]]
+status = "blocked"
+reason = "The Requires extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1177"
+decided = "2026-12-29"
