@@ -40,7 +40,13 @@ class SpockkCompilerPlugin : CompilerPluginRegistrar() {
     get() = true
 
   override fun ExtensionStorage.registerExtensions(configuration: CompilerConfiguration) {
-    IrGenerationExtension.registerExtension(SpockkIrGenerationExtension())
+    // Kotlin 2.4 changed ExtensionStorage.registerExtension to accept ExtensionPointDescriptor
+    // instead of ProjectExtensionDescriptor. Reflection keeps one artifact loadable on 2.3 and 2.4+.
+    val descriptor = IrGenerationExtension::class.java.getField("Companion").get(null)
+    val registerExtension = ExtensionStorage::class.java.methods.single {
+      it.name == "registerExtension" && it.parameterCount == 2
+    }
+    registerExtension.invoke(this, descriptor, SpockkIrGenerationExtension())
   }
 
   @OptIn(InternalSymbolFinderAPI::class)

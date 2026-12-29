@@ -16,6 +16,7 @@
 
 package io.github.pshevche.spockk.compilation.ir
 
+import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.fir.lazy.Fir2IrLazyPropertyForPureField
 import org.jetbrains.kotlin.ir.builders.declarations.addFunction
 import org.jetbrains.kotlin.ir.declarations.IrClass
@@ -30,6 +31,9 @@ import org.jetbrains.kotlin.ir.util.createDispatchReceiverParameterWithClassPare
 import org.jetbrains.kotlin.ir.util.fqNameWhenAvailable
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
+
+internal fun IrClass.isInheritable(): Boolean =
+  modality == Modality.OPEN || modality == Modality.ABSTRACT || modality == Modality.SEALED
 
 internal fun IrClass.addMemberFunction(name: Name, returnType: IrType): IrFunction =
   addFunction {
