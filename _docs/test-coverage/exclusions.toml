@@ -2709,3 +2709,39 @@ status = "blocked"
 reason = "A lambda literal inside a condition crashes the Kotlin compiler with a StackOverflowError"
 gap = "https://github.com/pshevche/spockk/issues/819"
 decided = "2026-10-30"
+
+[["org.spockframework.runtime.ConfigurationScriptLoaderSpec#load configuration script from system property that points to class path location"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["org.spockframework.runtime.ConfigurationScriptLoaderSpec#load configuration script from system property that points to file system location"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["org.spockframework.runtime.ConfigurationScriptLoaderSpec#system property that points to unexisting location is rejected"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["org.spockframework.runtime.ConfigurationScriptLoaderSpec#configuration script that cannot be compiled is rejected"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["org.spockframework.runtime.ConfigurationScriptLoaderSpec#load configuration script from class path location"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["org.spockframework.runtime.ConfigurationScriptLoaderSpec#load configuration script from file system location"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
