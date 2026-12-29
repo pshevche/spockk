@@ -3289,3 +3289,45 @@ status = "blocked"
 reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
 gap = "https://github.com/pshevche/spockk/issues/1175"
 decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.ConditionallyIgnoreFeature#should be ignored"]]
+status = "blocked"
+reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1176"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.ConditionallyIgnoreFeature#should be run"]]
+status = "blocked"
+reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1176"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.ConditionallyIgnoreFeature#should be ignored according to Groovy truth"]]
+status = "blocked"
+reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1176"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.ConditionallyIgnoreFeature#should be run according to Groovy truth"]]
+status = "blocked"
+reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1176"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.ConditionallyIgnoreFeature#provides convenient access to Java version"]]
+status = "blocked"
+reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1176"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.ConditionallyIgnoreFeature#provides convenient access to environment variables"]]
+status = "blocked"
+reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1176"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.ConditionallyIgnoreFeature#provides convenient access to system properties"]]
+status = "blocked"
+reason = "The IgnoreIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1176"
+decided = "2026-12-29"
