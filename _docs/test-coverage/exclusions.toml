@@ -3247,3 +3247,45 @@ status = "blocked"
 reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
 gap = "https://github.com/pshevche/spockk/issues/1178"
 decided = "2026-12-29"
+
+[["spock.config.ParallelConfigurationSpec#check default values"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["spock.config.ParallelConfigurationSpec#check binding"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["spock.config.ParallelConfigurationSpec#check fixed"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["spock.config.ParallelConfigurationSpec#check dynamic"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["spock.config.ParallelConfigurationSpec#check dynamicWithReservedProcessors"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["spock.config.ParallelConfigurationSpec#dynamicWithReservedProcessors throws for negative reservedThreads"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
+
+[["spock.config.ParallelConfigurationSpec#dynamicWithReservedProcessors throws for factor larger than 1"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-29"
