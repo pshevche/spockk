@@ -22,7 +22,9 @@ dependencies {
     testFramework(TestFrameworkType.Plugin.Java)
   }
 
+  implementation(libs.kotlin.stdlib)
   testImplementation(libs.hamcrest)
+  testImplementation(platform(libs.junit.bom))
   testImplementation(libs.junit.jupiter)
 
   testRuntimeOnly(libs.junit4)

@@ -27,6 +27,7 @@ import org.jetbrains.kotlin.ir.builders.irCall
 import org.jetbrains.kotlin.ir.builders.irGet
 import org.jetbrains.kotlin.ir.builders.irInt
 import org.jetbrains.kotlin.ir.builders.irNull
+import org.jetbrains.kotlin.ir.builders.irString
 import org.jetbrains.kotlin.ir.declarations.IrFile
 import org.jetbrains.kotlin.ir.declarations.IrParameterKind
 import org.jetbrains.kotlin.ir.declarations.IrValueParameter
@@ -38,7 +39,6 @@ import org.jetbrains.kotlin.ir.expressions.IrTypeOperatorCall
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
 import org.jetbrains.kotlin.ir.util.deepCopyWithSymbols
-import org.jetbrains.kotlin.ir.util.toIrConst
 
 internal class IrSpockRuntime private constructor(
   private val spockRuntimeClassSymbol: IrClassSymbol,
@@ -80,8 +80,8 @@ internal class IrSpockRuntime private constructor(
         arguments[0] = irGet(errorCollectorVar)
         arguments[1] = irValueRecorder.irReset(builder)
         arguments[2] = irStatementText(builder, statement, file)
-        arguments[3] = line.toIrConst(context.irBuiltIns.intType)
-        arguments[4] = column.toIrConst(context.irBuiltIns.intType)
+        arguments[3] = irInt(line)
+        arguments[4] = irInt(column)
         arguments[5] = irNull()
         // Deep-copy before transforming: `transform` mutates the tree in place, and the
         // same statement IR is shared across an inherited feature's parent context and each
@@ -106,8 +106,8 @@ internal class IrSpockRuntime private constructor(
         arguments[0] = irGet(errorCollectorVar)
         arguments[1] = irValueRecorder.irGet(builder)
         arguments[2] = irStatementText(builder, statement, file)
-        arguments[3] = line.toIrConst(context.irBuiltIns.intType)
-        arguments[4] = column.toIrConst(context.irBuiltIns.intType)
+        arguments[3] = irInt(line)
+        arguments[4] = irInt(column)
         arguments[5] = irNull()
         arguments[6] = irGet(conditionThrowable)
       }
@@ -117,7 +117,7 @@ internal class IrSpockRuntime private constructor(
   private fun irStatementText(builder: DeclarationIrBuilder, statement: IrExpression, file: IrFile): IrConst {
     val skipPrefixLength = if (statement.isAssertCall()) "assert".length else 0
     val text = statement.sourceText(file, sourceTextCache, skipPrefixLength)
-    return text?.toIrConst(builder.context.irBuiltIns.stringType) ?: builder.irNull()
+    return text?.let { builder.irString(it) } ?: builder.irNull()
   }
 
   companion object {

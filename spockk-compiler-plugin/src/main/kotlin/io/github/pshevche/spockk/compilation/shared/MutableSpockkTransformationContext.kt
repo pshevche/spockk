@@ -19,10 +19,11 @@ import io.github.pshevche.spockk.compilation.ir.assignableParameters
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrFunction
 import org.jetbrains.kotlin.ir.declarations.IrProperty
+import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
 import org.jetbrains.kotlin.ir.declarations.name
-import org.jetbrains.kotlin.ir.interpreter.getLastOverridden
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
 import org.jetbrains.kotlin.ir.types.isClassWithFqName
+import org.jetbrains.kotlin.ir.util.allOverridden
 import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.fileEntry
 import org.jetbrains.kotlin.ir.util.hasAnnotation
@@ -110,7 +111,7 @@ internal class MutableSpockkTransformationContext {
       .toMap()
 
   private fun inheritedContext(function: IrFunction): SpockkTransformationContext.FeatureContext? {
-    val overriddenFunc = function.getLastOverridden()
+    val overriddenFunc = (function as? IrSimpleFunction)?.allOverridden()?.lastOrNull() ?: function
     return overriddenFunc.parentClassOrNull?.let { specs[it]?.features[overriddenFunc] }
   }
 
