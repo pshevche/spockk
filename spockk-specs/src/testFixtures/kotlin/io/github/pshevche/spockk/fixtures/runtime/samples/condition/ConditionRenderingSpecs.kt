@@ -54,7 +54,7 @@ class NullValueSpec : Specification() {
 
 class StringValueSpec : Specification() {
   fun `test`() {
-    val x = "hello"
+    val x = "foo"
     expect
     x == null
   }
@@ -156,7 +156,7 @@ class MultiLineStringValueSpec : Specification() {
   fun `test`() {
     val x = "one\ntwo\rthree\r\nfour"
     expect
-    x == null
+    null == x
   }
 }
 

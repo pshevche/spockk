@@ -15,7 +15,7 @@
 package io.github.pshevche.spockk.smoke.condition
 
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
-import io.github.pshevche.spockk.fixtures.runtime.EngineTestKitUtils.execute
+import io.github.pshevche.spockk.fixtures.runtime.EngineTestKitUtils.failureMessage
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.CharValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.DefaultToStringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.EmptyStringValueSpec
@@ -34,11 +34,8 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StaticImport
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.StringValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ThrowingToStringValueSpec
 import io.github.pshevche.spockk.lang.expect
-import org.junit.platform.engine.TestExecutionResult
-import org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
 import spock.lang.PendingFeature
 import spock.lang.Specification
-import kotlin.reflect.KClass
 
 class ValueRendering : Specification() {
 
@@ -81,7 +78,7 @@ class ValueRendering : Specification() {
       |x == null
       || |
       || false
-      |hello
+      |foo
       |
       """.trimMargin()
   }
@@ -108,13 +105,13 @@ class ValueRendering : Specification() {
       """
       |Condition not satisfied:
       |
-      |x == null
-      || |
-      || false
-      |one
-      |two
-      |three
-      |four
+      |null == x
+      |     |  |
+      |     |  one
+      |     |  two
+      |     |  three
+      |     |  four
+      |     false
       |
       """.trimMargin()
   }
@@ -282,12 +279,5 @@ class ValueRendering : Specification() {
       |NEW
       |
       """.trimMargin()
-  }
-
-  private fun failureMessage(clazz: KClass<*>): String {
-    val events = execute(selectClass(clazz.java))
-    return events.failed().list().single()
-      .getRequiredPayload(TestExecutionResult::class.java)
-      .throwable.orElseThrow().message ?: ""
   }
 }
