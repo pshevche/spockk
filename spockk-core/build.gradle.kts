@@ -35,6 +35,7 @@ tasks.shadowJar {
 
 dependencies {
   api(libs.spock)
+  compileOnly(libs.kotlin.stdlib)
 }
 
 mavenPublishing {
