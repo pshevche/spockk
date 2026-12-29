@@ -3121,3 +3121,129 @@ decided = "2026-10-27"
 status = "not-applicable"
 reason = "thrown(Class) is bounded to Throwable in Kotlin, so thrown(String::class.java) is rejected by the Kotlin compiler instead of at spec run time"
 decided = "2026-10-27"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks failing feature as skipped if the condition passes and the test fails"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks failing feature as skipped if the condition passes and the test fails even if applied twice"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the conditional expression returns true"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the conditional expression returns true even if applied twice"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the conditional expression returns true even if @PendingFeature is applied first"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing parameterized feature as failed if the conditional expression returns true even if @PendingFeature is applied first"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the data variable accessing conditional expression returns true even if @PendingFeature is applied first"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the conditional expression returns true even if @PendingFeature is applied after it"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing parameterized feature as failed if the conditional expression returns true even if @PendingFeature is applied after it"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the data variable accessing conditional expression returns true even if @PendingFeature is applied after it"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks failing feature as failed if the conditional expression returns false"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as passed if the conditional expression returns false"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks failing feature as skipped if the data variable accessing condition passes and the test fails"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks failing feature as skipped if the data variable accessing condition passes and the test fails even if applied twice"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the data variable accessing conditional expression returns true"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as failed if the data variable accessing conditional expression returns true even if applied twice"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks failing feature as failed if the data variable accessing conditional expression returns false"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf marks passing feature as passed if the data variable accessing conditional expression returns false"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf provides condition access to Specification instance shared fields"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf provides condition access to Specification instance fields"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
+
+[["org.spockframework.smoke.extension.PendingFeatureIfExtensionSpec#@PendingFeatureIf provides condition access to static Specification fields"]]
+status = "blocked"
+reason = "The PendingFeatureIf extension requires a Kotlin-native counterpart that does not rely on Closure"
+gap = "https://github.com/pshevche/spockk/issues/1178"
+decided = "2026-12-29"
