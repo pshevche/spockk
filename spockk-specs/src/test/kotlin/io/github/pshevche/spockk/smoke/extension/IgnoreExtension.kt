@@ -24,6 +24,7 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.ignore.InheritedIgnore
 import io.github.pshevche.spockk.fixtures.runtime.samples.ignore.NonInheritedIgnoreTest
 import io.github.pshevche.spockk.fixtures.runtime.samples.ignore.NotIgnoredDerivedSpec
 import io.github.pshevche.spockk.lang.then
+import io.github.pshevche.spockk.lang.verifyAll
 import io.github.pshevche.spockk.lang.`when`
 import io.github.pshevche.spockk.lang.where
 import org.junit.platform.engine.TestExecutionResult
@@ -40,9 +41,11 @@ class IgnoreExtension : Specification() {
     val result = executeAll(selectClass(IgnoredSpec::class.java))
 
     then
-    result.containerEvents().started().count() == 1L
-    result.containerEvents().failed().count() == 0L
-    result.containerEvents().skipped().count() == 1L
+    verifyAll(result.containerEvents()) {
+      started().count() == 1L
+      failed().count() == 0L
+      skipped().count() == 1L
+    }
   }
 
   @MigratedFrom("org.spockframework.smoke.extension.IgnoreExtension#ignored feature methods")
@@ -51,9 +54,11 @@ class IgnoreExtension : Specification() {
     val result = executeAll(selectClass(IgnoredFeaturesSpec::class.java))
 
     then
-    result.testEvents().succeeded().count() == 1L
-    result.testEvents().failed().count() == 0L
-    result.testEvents().skipped().count() == 2L
+    verifyAll(result.testEvents()) {
+      succeeded().count() == 1L
+      failed().count() == 0L
+      skipped().count() == 2L
+    }
   }
 
   @MigratedFrom("org.spockframework.smoke.extension.IgnoreExtension#fixture methods cannot be ignored")
@@ -73,9 +78,11 @@ class IgnoreExtension : Specification() {
     val result = executeAll(selectClass(IgnoredFeaturesDerived::class.java))
 
     then
-    result.testEvents().succeeded().count() == 2L
-    result.testEvents().failed().count() == 0L
-    result.testEvents().skipped().count() == 2L
+    verifyAll(result.testEvents()) {
+      succeeded().count() == 2L
+      failed().count() == 0L
+      skipped().count() == 2L
+    }
   }
 
   @MigratedFrom(
@@ -86,23 +93,31 @@ class IgnoreExtension : Specification() {
     val result = executeAll(selectClass(NotIgnoredDerivedSpec::class.java))
 
     then
-    result.testEvents().succeeded().count() == 2L
-    result.testEvents().failed().count() == 0L
-    result.testEvents().skipped().count() == 0L
+    verifyAll(result.testEvents()) {
+      succeeded().count() == 2L
+      failed().count() == 0L
+      skipped().count() == 0L
+    }
   }
 
   @MigratedFrom("org.spockframework.smoke.extension.IgnoreExtension#Ignore can be configured to be inherited")
-  fun `Ignore can be configured to be inherited`(inherited: Boolean, testStartAndSucceededCount: Long, specSkippedCount: Long) {
+  fun `Ignore can be configured to be inherited`(
+    inherited: Boolean,
+    testStartAndSucceededCount: Long,
+    specSkippedCount: Long
+  ) {
     `when`
     val leaf = if (inherited) InheritedIgnoreTest::class.java else NonInheritedIgnoreTest::class.java
     val result = executeAll(*hierarchySelectors(leaf))
 
     then
-    result.testEvents().started().count() == testStartAndSucceededCount
-    result.testEvents().failed().count() == 0L
-    result.testEvents().skipped().count() == 0L
-    result.testEvents().aborted().count() == 0L
-    result.testEvents().succeeded().count() == testStartAndSucceededCount
+    verifyAll(result.testEvents()) {
+      started().count() == testStartAndSucceededCount
+      failed().count() == 0L
+      skipped().count() == 0L
+      aborted().count() == 0L
+      succeeded().count() == testStartAndSucceededCount
+    }
     result.containerEvents().skipped().count() == specSkippedCount
 
     where
