@@ -16,9 +16,7 @@ class ConditionMethodVerifyAllWithOnlyException : spock.lang.Specification() {
       org.spockframework.runtime.ErrorRethrower.INSTANCE
     org.spockframework.runtime.SpockRuntime.callBlockEntered(this, 0)
     io.github.pshevche.spockk.lang.verifyAll(listOf("")) {
-      val `$spock_verifyAllErrorCollector` : org.spockframework.runtime.ErrorCollector = org.spockframework.runtime.ErrorCollector()
       throw java.lang.Exception("foo")
-      `$spock_verifyAllErrorCollector`.validateCollectedErrors()
     }
     org.spockframework.runtime.SpockRuntime.callBlockExited(this, 0)
   }

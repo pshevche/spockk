@@ -18,26 +18,30 @@ class ConditionMethodVerifyAll : spock.lang.Specification() {
     io.github.pshevche.spockk.lang.verifyAll(listOf("")) {
       val `$spock_verifyAllErrorCollector` : org.spockframework.runtime.ErrorCollector = org.spockframework.runtime.ErrorCollector()
       try {
-        org.spockframework.runtime.SpockRuntime.verifyCondition(`$spock_verifyAllErrorCollector`,
-          `$spock_valueRecorder`.reset(),
-          "false",
-          5,
-          7,
-          null,
-          `$spock_valueRecorder`.record(`$spock_valueRecorder`.startRecordingValue(0), false) as Boolean)
-      }
-      catch (`$spock_condition_throwable` : Throwable) {
-        org.spockframework.runtime.SpockRuntime.conditionFailedWithException(`$spock_verifyAllErrorCollector`,
-          `$spock_valueRecorder`,
-          "false",
-          5,
-          7,
-          null,
-          `$spock_condition_throwable`)
+        try {
+          org.spockframework.runtime.SpockRuntime.verifyCondition(`$spock_verifyAllErrorCollector`,
+            `$spock_valueRecorder`.reset(),
+            "false",
+            5,
+            7,
+            null,
+            `$spock_valueRecorder`.record(`$spock_valueRecorder`.startRecordingValue(0), false) as Boolean)
+        }
+        catch (`$spock_condition_throwable` : Throwable) {
+          org.spockframework.runtime.SpockRuntime.conditionFailedWithException(`$spock_verifyAllErrorCollector`,
+            `$spock_valueRecorder`,
+            "false",
+            5,
+            7,
+            null,
+            `$spock_condition_throwable`)
+        }
+        finally {
+        }
       }
       finally {
+        `$spock_verifyAllErrorCollector`.validateCollectedErrors()
       }
-      `$spock_verifyAllErrorCollector`.validateCollectedErrors()
     }
     org.spockframework.runtime.SpockRuntime.callBlockExited(this, 0)
   }

@@ -17,12 +17,20 @@ class ConditionMethodVerifyAllInsideItselfWithOnlyException : spock.lang.Specifi
     org.spockframework.runtime.SpockRuntime.callBlockEntered(this, 0)
     io.github.pshevche.spockk.lang.verifyAll(listOf("")) {
       val `$spock_verifyAllErrorCollector` : org.spockframework.runtime.ErrorCollector = org.spockframework.runtime.ErrorCollector()
-      io.github.pshevche.spockk.lang.verifyAll(listOf("")) {
-        val `$spock_verifyAllErrorCollector` : org.spockframework.runtime.ErrorCollector = org.spockframework.runtime.ErrorCollector()
-        throw java.lang.Exception("foo")
+      try {
+        try {
+          io.github.pshevche.spockk.lang.verifyAll(listOf("")) {
+            throw java.lang.Exception("foo")
+          }
+        }
+        catch (`$spock_condition_throwable` : Throwable) {
+          org.spockframework.runtime.SpockRuntime.groupConditionFailedWithException(`$spock_verifyAllErrorCollector`,
+            `$spock_condition_throwable`)
+        }
+      }
+      finally {
         `$spock_verifyAllErrorCollector`.validateCollectedErrors()
       }
-      `$spock_verifyAllErrorCollector`.validateCollectedErrors()
     }
     org.spockframework.runtime.SpockRuntime.callBlockExited(this, 0)
   }

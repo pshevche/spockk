@@ -19,6 +19,7 @@ import io.github.pshevche.spockk.compilation.TransformationSample.Companion.samp
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.lang.expect
 import io.github.pshevche.spockk.lang.where
+import spock.lang.PendingFeature
 
 class ImplicitConditionsCompilationTest : BaseCompilationTest() {
 
@@ -72,75 +73,105 @@ class ImplicitConditionsCompilationTest : BaseCompilationTest() {
     assertTransformation(sampleFromResource("condition/VerifyInExtensionFunction"))
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1070")
   @MigratedFrom("org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#condition method #conditionMethod")
-  fun `condition method #conditionMethod`(conditionMethod: String, sampleName: String) {
+  fun `condition method #conditionMethod`() {
+    expect
+    assertTransformation(sampleFromResource("condition/ConditionMethodVerifyAll"))
+  }
+
+  fun `condition method #conditionMethod for verify and verifyEach`(conditionMethod: String, sampleName: String) {
     expect
     assertTransformation(sampleFromResource("condition/ConditionMethod$sampleName"))
 
     where
     conditionMethod ; sampleName
     "verify"        ; "Verify"
-    "verifyAll"     ; "VerifyAll"
     "verifyEach"    ; "VerifyEach"
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1070")
   @MigratedFrom("org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#condition method #conditionMethod with exception")
-  fun `condition method #conditionMethod with exception`(conditionMethod: String, sampleName: String) {
+  fun `condition method #conditionMethod with exception`() {
+    expect
+    assertTransformation(sampleFromResource("condition/ConditionMethodVerifyAllWithException"))
+  }
+
+  fun `condition method #conditionMethod with exception for verify and verifyEach`(conditionMethod: String, sampleName: String) {
     expect
     assertTransformation(sampleFromResource("condition/ConditionMethod${sampleName}WithException"))
 
     where
     conditionMethod ; sampleName
     "verify"        ; "Verify"
-    "verifyAll"     ; "VerifyAll"
     "verifyEach"    ; "VerifyEach"
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1070")
   @MigratedFrom("org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#condition method #conditionMethod with only exception")
-  fun `condition method #conditionMethod with only exception`(conditionMethod: String, sampleName: String) {
+  fun `condition method #conditionMethod with only exception`() {
+    expect
+    assertTransformation(sampleFromResource("condition/ConditionMethodVerifyAllWithOnlyException"))
+  }
+
+  fun `condition method #conditionMethod with only exception for verify and verifyEach`(conditionMethod: String, sampleName: String) {
     expect
     assertTransformation(sampleFromResource("condition/ConditionMethod${sampleName}WithOnlyException"))
 
     where
     conditionMethod ; sampleName
     "verify"        ; "Verify"
-    "verifyAll"     ; "VerifyAll"
     "verifyEach"    ; "VerifyEach"
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1069")
   @MigratedFrom("org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#condition method #conditionMethod within condition method #conditionMethod")
-  fun `condition method #conditionMethod within condition method #conditionMethod`(conditionMethod: String, sampleName: String) {
+  fun `condition method #conditionMethod within condition method #conditionMethod`() {
+    expect
+    assertTransformation(sampleFromResource("condition/ConditionMethodVerifyAllInsideItself"))
+  }
+
+  fun `condition method #conditionMethod within condition method #conditionMethod for verify and verifyEach`(conditionMethod: String, sampleName: String) {
     expect
     assertTransformation(sampleFromResource("condition/ConditionMethod${sampleName}InsideItself"))
 
     where
     conditionMethod ; sampleName
     "verify"        ; "Verify"
-    "verifyAll"     ; "VerifyAll"
     "verifyEach"    ; "VerifyEach"
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1069")
   @MigratedFrom("org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#condition method #conditionMethod within condition method #conditionMethod with exception")
-  fun `condition method #conditionMethod within condition method #conditionMethod with exception`(conditionMethod: String, sampleName: String) {
+  fun `condition method #conditionMethod within condition method #conditionMethod with exception`() {
+    expect
+    assertTransformation(sampleFromResource("condition/ConditionMethodVerifyAllInsideItselfWithException"))
+  }
+
+  fun `condition method #conditionMethod within condition method #conditionMethod with exception for verify and verifyEach`(conditionMethod: String, sampleName: String) {
     expect
     assertTransformation(sampleFromResource("condition/ConditionMethod${sampleName}InsideItselfWithException"))
 
     where
     conditionMethod ; sampleName
     "verify"        ; "Verify"
-    "verifyAll"     ; "VerifyAll"
     "verifyEach"    ; "VerifyEach"
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1069")
   @MigratedFrom("org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#condition method #conditionMethod within condition method #conditionMethod with only exception")
-  fun `condition method #conditionMethod within condition method #conditionMethod with only exception`(conditionMethod: String, sampleName: String) {
+  fun `condition method #conditionMethod within condition method #conditionMethod with only exception`() {
+    expect
+    assertTransformation(sampleFromResource("condition/ConditionMethodVerifyAllInsideItselfWithOnlyException"))
+  }
+
+  fun `condition method #conditionMethod within condition method #conditionMethod with only exception for verify and verifyEach`(conditionMethod: String, sampleName: String) {
     expect
     assertTransformation(sampleFromResource("condition/ConditionMethod${sampleName}InsideItselfWithOnlyException"))
 
     where
     conditionMethod ; sampleName
     "verify"        ; "Verify"
-    "verifyAll"     ; "VerifyAll"
     "verifyEach"    ; "VerifyEach"
   }
 }
