@@ -20,13 +20,16 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.extension.RepeatUntilF
 import io.github.pshevche.spockk.fixtures.runtime.samples.extension.RepeatUntilFailureFirstFailureSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.extension.RepeatUntilFailureMaxAttemptsSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.extension.RepeatUntilFailureSkipsOthersSpec
+import io.github.pshevche.spockk.fixtures.runtime.samples.extension.RepeatUntilFailureUnknownIterationCountSpec
 import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.`when`
 import org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
+import spock.lang.PendingFeature
 import spock.lang.Specification
 
 class RepeatUntilFailureExtensionSpec : Specification() {
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/797")
   @MigratedFrom("org.spockframework.smoke.extension.RepeatUntilFailureExtensionSpec#repeats feature until the first failure")
   fun `repeats feature until the first failure`() {
     `when`
@@ -56,6 +59,17 @@ class RepeatUntilFailureExtensionSpec : Specification() {
     events.assertStatistics { it.started(2 + 2).succeeded(2 + 2).failed(0).skipped(2) }
   }
 
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/650")
+  @MigratedFrom("org.spockframework.smoke.extension.RepeatUntilFailureExtensionSpec#repeats with unknown iteration count")
+  fun `repeats with unknown iteration count`() {
+    `when`
+    val events = execute(selectClass(RepeatUntilFailureUnknownIterationCountSpec::class.java))
+
+    then
+    events.assertStatistics { it.started(1 + 3).succeeded(1 + 2).failed(1) }
+  }
+
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/797")
   @MigratedFrom("org.spockframework.smoke.extension.RepeatUntilFailureExtensionSpec#ignores aborted tests")
   fun `ignores aborted tests`() {
     `when`

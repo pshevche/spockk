@@ -16,6 +16,8 @@ package io.github.pshevche.spockk.fixtures.runtime.samples.extension
 
 import io.github.pshevche.spockk.lang.expect
 import io.github.pshevche.spockk.lang.given
+import io.github.pshevche.spockk.lang.variable
+import io.github.pshevche.spockk.lang.where
 import org.opentest4j.TestAbortedException
 import spock.lang.RepeatUntilFailure
 import spock.lang.Shared
@@ -26,9 +28,8 @@ class RepeatUntilFailureFirstFailureSpec : Specification() {
 
   @RepeatUntilFailure
   fun test() {
-    count++
     expect
-    count < 3
+    ++count < 3
   }
 }
 
@@ -64,14 +65,26 @@ class RepeatUntilFailureSkipsOthersSpec : Specification() {
   }
 }
 
+class RepeatUntilFailureUnknownIterationCountSpec : Specification() {
+  @Shared var count = 0
+
+  @RepeatUntilFailure
+  fun test(x: Any?) {
+    expect
+    ++count < 3
+
+    where
+    variable(x).from(listOf(1).iterator())
+  }
+}
+
 class RepeatUntilFailureAbortedSpec : Specification() {
   @Shared var count = 0
 
   @RepeatUntilFailure(maxAttempts = 3)
   fun test() {
     given
-    count++
-    if (count == 2) {
+    if (++count == 2) {
       throw TestAbortedException("abort")
     }
 
