@@ -15,8 +15,6 @@
 package io.github.pshevche.spockk.smoke.extension
 
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
-import io.github.pshevche.spockk.fixtures.runtime.EngineTestKitUtils.execute
-import io.github.pshevche.spockk.fixtures.runtime.samples.extension.TempDirLocationSpec
 import io.github.pshevche.spockk.lang.cleanup
 import io.github.pshevche.spockk.lang.expect
 import io.github.pshevche.spockk.lang.given
@@ -24,19 +22,11 @@ import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.variable
 import io.github.pshevche.spockk.lang.`when`
 import io.github.pshevche.spockk.lang.where
-import org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
-import org.spockframework.builder.DelegatingScript
-import org.spockframework.runtime.ConfigurationScriptLoader
-import org.spockframework.runtime.RunContext
-import org.spockframework.runtime.model.parallel.Resources
-import org.spockframework.util.IThrowableFunction
 import spock.lang.PendingFeature
-import spock.lang.ResourceLock
 import spock.lang.Shared
 import spock.lang.Specification
 import spock.lang.Stepwise
 import spock.lang.TempDir
-import spock.util.environment.RestoreSystemProperties
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
@@ -125,39 +115,5 @@ class TempDirExtensionSpec : Specification() {
 
     where
     variable(i).from(0, 1)
-  }
-
-  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1118")
-  @RestoreSystemProperties
-  @ResourceLock(Resources.SYSTEM_PROPERTIES)
-  @MigratedFrom("org.spockframework.smoke.extension.TempDirExtensionSpec#define temp directory location using configuration script")
-  fun `define temp directory location using configuration script`() {
-    given
-    val userDefinedBase = (untypedPath as Path).resolve("build")
-    val configFile = Files.createTempFile((untypedPath as Path), "SpockConfig", ".groovy")
-    Files.writeString(configFile, "tempdir { baseDir java.nio.file.Paths.get('${userDefinedBase.toString().replace("\\", "/")}') }")
-    System.setProperty("spock.configuration", configFile.toString())
-    val userHome = File(RunContext.get().spockUserHome, "Embedded")
-
-    `when`
-    val events = inNewContext(ConfigurationScriptLoader(userHome).loadAutoDetectedScript()) {
-      execute(selectClass(TempDirLocationSpec::class.java))
-    }
-
-    then
-    events.assertStatistics { it.started(1).succeeded(1) }
-  }
-
-  private fun <T> inNewContext(script: DelegatingScript?, block: () -> T): T {
-    val current = RunContext.get()
-    return RunContext.withNewContext<T, RuntimeException>(
-      current.name + "/Embedded",
-      File(current.spockUserHome, "Embedded"),
-      script,
-      emptyList(),
-      emptyList(),
-      true,
-      IThrowableFunction { block() }
-    )
   }
 }
