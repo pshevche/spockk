@@ -3391,3 +3391,9 @@ status = "blocked"
 reason = "Upstream asserts `1 * _._(_)`, which needs the wildcard target"
 gap = "https://github.com/pshevche/spockk/issues/1001"
 decided = "2026-11-10"
+
+[["org.spockframework.smoke.extension.IncludeExcludeFeatures#include methods based on annotations using different configuration style"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-30"
