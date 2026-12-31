@@ -25,6 +25,7 @@ import java.lang.Boolean.parseBoolean
 import java.lang.Integer.MAX_VALUE
 import java.lang.Math.min
 import java.lang.Thread.State.BLOCKED
+import java.lang.Thread.State.NEW
 import java.sql.Date
 
 class SimpleComparisonSpec : Specification() {
@@ -53,7 +54,7 @@ class NullValueSpec : Specification() {
 
 class StringValueSpec : Specification() {
   fun `test`() {
-    val x = "hello"
+    val x = "foo"
     expect
     x == null
   }
@@ -155,7 +156,7 @@ class MultiLineStringValueSpec : Specification() {
   fun `test`() {
     val x = "one\ntwo\rthree\r\nfour"
     expect
-    x == null
+    null == x
   }
 }
 
@@ -815,5 +816,34 @@ class TypeCheckSpec : Specification() {
     val date: Any = java.util.Date(0)
     expect
     date is Date
+  }
+}
+
+class EnumLiteralSpec : Specification() {
+  fun `test`() {
+    expect
+    Thread.State.NEW == null
+  }
+}
+
+class StaticImportedEnumLiteralSpec : Specification() {
+  fun `test`() {
+    expect
+    NEW == null
+  }
+}
+
+class EnumWithToStringLiteralSpec : Specification() {
+  fun `test`() {
+    expect
+    EnumWithToString.VALUE == null
+  }
+}
+
+class EnumVariableSpec : Specification() {
+  fun `test`() {
+    val x = Thread.State.NEW
+    expect
+    x == null
   }
 }
