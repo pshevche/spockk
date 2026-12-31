@@ -15,7 +15,10 @@
 package io.github.pshevche.spockk.smoke.extension
 
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
+import io.github.pshevche.spockk.fixtures.runtime.samples.timeout.ClassLevelTimeoutSpec
+import io.github.pshevche.spockk.fixtures.runtime.samples.timeout.HungInHelperSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.timeout.ThreeInterruptAttemptsSpec
+import io.github.pshevche.spockk.fixtures.runtime.samples.timeout.TimeoutSettingsSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.timeout.TwoInterruptAttemptsSpec
 import io.github.pshevche.spockk.lang.and
 import io.github.pshevche.spockk.lang.expect
@@ -56,10 +59,10 @@ import java.util.concurrent.TimeUnit.MILLISECONDS
 @ResourceLock(Resources.SYSTEM_ERR)
 class TimeoutExtension : Specification() {
 
-  @field:Shared
+  @Shared
   val testFrameworkThread: Thread = Thread.currentThread()
 
-  @field:TempDir
+  @TempDir
   lateinit var tempDir: Path
 
   private val capturer = StandardStreamsCapturer()
@@ -75,11 +78,48 @@ class TimeoutExtension : Specification() {
     capturer.stop()
   }
 
+  @MigratedFrom("org.spockframework.smoke.extension.TimeoutExtension#stack trace shows where thread is hung")
+  fun `stack trace shows where thread is hung`() {
+    `when`
+    val failures = run(HungInHelperSpec::class.java).failures()
+
+    then
+    val e = failures.single() as SpockTimeoutError
+    val hungFrames = e.stackTrace.filter { it.className == HungInHelperSpec::class.java.name }
+      .map { "${it.methodName}:${it.lineNumber}" }
+    hungFrames.take(2) == listOf("helper:35", "foo:28")
+  }
+
+  @MigratedFrom(
+    "org.spockframework.smoke.extension.TimeoutExtension#annotating spec class has same effect as annotating every feature method not already annotated with @Timeout"
+  )
+  fun `annotating spec class has same effect as annotating every feature method not already annotated with @Timeout`() {
+    `when`
+    val failures = run(ClassLevelTimeoutSpec::class.java).failures()
+
+    then
+    failures.size == 2
+    val e1 = failures[0] as SpockTimeoutError
+    e1.timeout == 0.25
+    val e2 = failures[1] as SpockTimeoutError
+    e2.timeout == 0.1
+  }
+
   @MigratedFrom("org.spockframework.smoke.extension.TimeoutExtension#method invocation occurs on regular test framework thread")
   @Timeout(1)
   fun `method invocation occurs on regular test framework thread`() {
     expect
     Thread.currentThread() == testFrameworkThread
+  }
+
+  @MigratedFrom("org.spockframework.smoke.extension.TimeoutExtension#SpockTimeoutError indicates timeout settings")
+  fun `SpockTimeoutError indicates timeout settings`() {
+    `when`
+    val failures = run(TimeoutSettingsSpec::class.java).failures()
+
+    then
+    val e = failures.single() as SpockTimeoutError
+    e.timeout == 0.1
   }
 
   @MigratedFrom("org.spockframework.smoke.extension.TimeoutExtension#repeatedly interrupts timed out method until it returns")
