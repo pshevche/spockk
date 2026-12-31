@@ -196,6 +196,17 @@ reason = "An anonymous object literal inside a condition crashes the Kotlin comp
 gap = "https://github.com/pshevche/spockk/issues/749"
 decided = "2026-10-14"
 
+[["org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#GDK method that looks like built-in method as implicit condition"]]
+status = "blocked"
+reason = "The Kotlin analogue is a stdlib lambda-taking call like with(x) { false } as an implicit condition; it crashes the compiler with a StackOverflowError"
+gap = "https://github.com/pshevche/spockk/issues/819"
+decided = "2026-10-27"
+
+[["org.spockframework.smoke.ast.condition.ConditionMethodsAstSpec#GDK method that looks like built-in method as explicit condition"]]
+status = "blocked"
+reason = "The Kotlin analogue is a stdlib lambda-taking call like assert(with(x) { false }) as an explicit condition; it crashes the compiler with a StackOverflowError"
+gap = "https://github.com/pshevche/spockk/issues/819"
+decided = "2026-10-27"
 [["org.spockframework.smoke.mock.ChainedResponseGenerators#stub response response"]]
 status = "blocked"
 reason = "Chaining several responses on one interaction crashes the compiler plugin"
@@ -3396,3 +3407,27 @@ decided = "2026-11-10"
 status = "not-applicable"
 reason = "Kotlin's `toString()` returns a non-null `String`, so a class whose `toString()` returns null cannot be written without bypassing the type system"
 decided = "2026-10-27"
+
+[["org.spockframework.smoke.extension.IncludeExcludeFeatures#include methods based on annotations using different configuration style"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-30"
+
+[["org.spockframework.smoke.extension.TempDirExtensionSpec#cleanup mode can be controlled"]]
+status = "blocked"
+reason = "Spockk rejects parameters on setupSpec/setup, so @TempDir cannot be injected into fixture method parameters"
+gap = "https://github.com/pshevche/spockk/issues/927"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.TempDirExtensionSpec#define cleanup using configuration script"]]
+status = "blocked"
+reason = "Spockk rejects parameters on setupSpec/setup, so @TempDir cannot be injected into fixture method parameters"
+gap = "https://github.com/pshevche/spockk/issues/927"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.extension.TempDirExtensionSpec#define temp directory location using configuration script"]]
+status = "blocked"
+reason = "Spock's configuration script cannot be applied as-is to Spockk; it needs a first-class configuration concept"
+gap = "https://github.com/pshevche/spockk/issues/1175"
+decided = "2026-12-30"
