@@ -3647,3 +3647,8 @@ status = "blocked"
 reason = "A lambda inside a condition (registry.globalExtensions.map { it.javaClass } == ...) crashes the Kotlin compiler during IR lowering once the plugin rewrites the condition"
 gap = "https://github.com/pshevche/spockk/issues/819"
 decided = "2026-10-30"
+
+[["org.spockframework.smoke.condition.EqualityComparisonRendering#values with same literal representations (Groovy 2)"]]
+status = "not-applicable"
+reason = "Guarded upstream by @Requires on Groovy 2; Spockk builds against Groovy 6, where the Groovy 3+ variant ('values with same literal representations') is the one that applies"
+decided = "2026-12-31"

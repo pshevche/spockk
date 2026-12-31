@@ -74,7 +74,6 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.condition.ThreeArgumen
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.TopLevelMethodCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.TopLevelStaticCallSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.TypeCheckSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.condition.TypeHintValueSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.UnaryMinusSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.UnaryPlusSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.condition.VariableAsConditionSpec
@@ -330,21 +329,6 @@ class ConditionRenderingTest : Specification() {
       || |
       || false
       |class java.lang.String
-      |
-      """.trimMargin()
-  }
-
-  fun `type hint for values with same representation but different types`() {
-    expect
-    failureMessage(TypeHintValueSpec::class) ==
-      """
-      |Condition not satisfied:
-      |
-      |x == y
-      || |  |
-      || |  1 (java.lang.String)
-      || false
-      |1 (java.lang.Integer)
       |
       """.trimMargin()
   }
