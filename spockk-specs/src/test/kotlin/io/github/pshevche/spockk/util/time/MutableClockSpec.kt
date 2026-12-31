@@ -18,6 +18,7 @@ import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.lang.expect
 import io.github.pshevche.spockk.lang.given
 import io.github.pshevche.spockk.lang.then
+import io.github.pshevche.spockk.lang.verify
 import io.github.pshevche.spockk.lang.`when`
 import io.github.pshevche.spockk.lang.where
 import spock.lang.Specification
@@ -57,8 +58,10 @@ class MutableClockSpec : Specification() {
     val end = Instant.now()
 
     expect
-    !mutableClock.instant().isBefore(start)
-    !mutableClock.instant().isAfter(end)
+    verify(mutableClock.instant()) {
+      !isBefore(start)
+      !isAfter(end)
+    }
     mutableClock.zone == ZoneId.systemDefault()
   }
 
@@ -71,8 +74,10 @@ class MutableClockSpec : Specification() {
     val end = Instant.now()
 
     expect
-    !mutableClock.instant().isBefore(start)
-    !mutableClock.instant().isAfter(end)
+    verify(mutableClock.instant()) {
+      !isBefore(start)
+      !isAfter(end)
+    }
     mutableClock.zone == zoneId
   }
 
