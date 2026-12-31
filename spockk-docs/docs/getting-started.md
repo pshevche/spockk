@@ -11,7 +11,7 @@ title: Getting Started
 Clone the [Spockk Example Project](https://github.com/pshevche/spockk-example): it's a fully configured Gradle project with a working spec, ready to run.
 :::
 
-**Prerequisites:** JDK 21+ and Kotlin 2.0.0+.
+**Prerequisites:** JDK 21+ and Kotlin 2.3.0+.
 
 Setting up an existing project takes three small steps.
 

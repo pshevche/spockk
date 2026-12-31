@@ -22,13 +22,13 @@ import org.jetbrains.kotlin.backend.jvm.functionByName
 import org.jetbrains.kotlin.ir.builders.IrGeneratorContext
 import org.jetbrains.kotlin.ir.builders.irCall
 import org.jetbrains.kotlin.ir.builders.irGet
+import org.jetbrains.kotlin.ir.builders.irInt
 import org.jetbrains.kotlin.ir.declarations.IrVariable
 import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.IrGetValue
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
-import org.jetbrains.kotlin.ir.util.toIrConst
 
 @OptIn(UnsafeDuringIrConstructionAPI::class)
 internal class IrValueRecorder private constructor(
@@ -62,7 +62,7 @@ internal class IrValueRecorder private constructor(
     val startRecordingValue = valueRecorderClassSymbol.functionByName("startRecordingValue")
     return builder.irCall(startRecordingValue).apply {
       dispatchReceiver = irGet(builder)
-      arguments[1] = idx.toIrConst(builder.context.irBuiltIns.intType)
+      arguments[1] = builder.irInt(idx)
     }
   }
 

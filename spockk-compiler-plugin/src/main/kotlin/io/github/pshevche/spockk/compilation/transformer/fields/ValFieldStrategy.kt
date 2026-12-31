@@ -18,8 +18,10 @@ package io.github.pshevche.spockk.compilation.transformer.fields
 
 import io.github.pshevche.spockk.compilation.ir.addMemberFunction
 import io.github.pshevche.spockk.compilation.ir.irGetThis
+import io.github.pshevche.spockk.compilation.ir.isInheritable
 import io.github.pshevche.spockk.compilation.ir.makeMutable
 import io.github.pshevche.spockk.compilation.ir.makePrivate
+import io.github.pshevche.spockk.compilation.ir.makeProtected
 import io.github.pshevche.spockk.compilation.shared.SpockkTransformationContext.FieldContext
 import io.github.pshevche.spockk.compilation.transformer.InternalIdentifiers
 import io.github.pshevche.spockk.compilation.transformer.ir.SpockkIrRewriterContext
@@ -94,10 +96,14 @@ internal class ValFieldStrategy(
     state.onFieldGetterCreated(originalFieldSymbol, getter)
   }
 
-  // Make private var (remove final, change visibility)
+  // Keep the backing field private; inheritable specs need protected accessors for subclasses.
   private fun updateModifiers(field: IrField, property: IrProperty) {
     field.makePrivate()
-    property.makePrivate()
+    if (spec.isInheritable()) {
+      property.makeProtected()
+    } else {
+      property.makePrivate()
+    }
     field.makeMutable()
     property.makeMutable()
   }
