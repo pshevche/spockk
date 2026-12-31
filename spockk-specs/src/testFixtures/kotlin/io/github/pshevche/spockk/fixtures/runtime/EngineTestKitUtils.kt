@@ -18,6 +18,7 @@ import org.junit.platform.engine.DiscoverySelector
 import org.junit.platform.engine.TestExecutionResult
 import org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
 import org.junit.platform.launcher.PostDiscoveryFilter
+import org.junit.platform.testkit.engine.EngineExecutionResults
 import org.junit.platform.testkit.engine.EngineTestKit
 import org.junit.platform.testkit.engine.Events
 import kotlin.reflect.KClass
@@ -33,4 +34,7 @@ object EngineTestKitUtils {
     execute(selectClass(clazz.java)).failed().list().single()
       .getRequiredPayload(TestExecutionResult::class.java)
       .throwable.orElseThrow().message ?: ""
+
+  fun executeAll(vararg selectors: DiscoverySelector): EngineExecutionResults =
+    EngineTestKit.engine("spock").selectors(*selectors).execute()
 }
