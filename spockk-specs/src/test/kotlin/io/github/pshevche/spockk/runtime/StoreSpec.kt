@@ -17,6 +17,7 @@ package io.github.pshevche.spockk.runtime
 import io.github.pshevche.spockk.fixtures.coverage.MigratedFrom
 import io.github.pshevche.spockk.fixtures.runtime.samples.store.FailingStoreSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.store.StoreRecorder
+import io.github.pshevche.spockk.lang.given
 import io.github.pshevche.spockk.lang.then
 import io.github.pshevche.spockk.lang.variable
 import io.github.pshevche.spockk.lang.`when`
@@ -27,24 +28,24 @@ import org.junit.platform.testkit.engine.EngineTestKit
 import org.spockframework.runtime.model.MethodKind
 import org.spockframework.util.InternalSpockError
 import spock.lang.ResourceLock
+import spock.lang.Shared
 import spock.lang.Specification
 
 @ResourceLock("StoreRecorder")
 class StoreSpec : Specification() {
 
-  companion object {
-    private val SUPPORTED_METHOD_KINDS =
-      MethodKind.values().toList() -
-        listOf(
-          MethodKind.DATA_PROCESSOR,
-          MethodKind.DATA_PROVIDER,
-          MethodKind.DATA_VARIABLE_MULTIPLICATIONS,
-          MethodKind.WHERE_VARIABLES,
-          MethodKind.FILTER
-        )
-    private val METHOD_KIND_SETS = listOf(SUPPORTED_METHOD_KINDS) + SUPPORTED_METHOD_KINDS.map { listOf(it) }
-  }
+  @Shared
+  private val supportedMethodKinds =
+    MethodKind.values().toList() -
+      listOf(
+        MethodKind.DATA_PROCESSOR,
+        MethodKind.DATA_PROVIDER,
+        MethodKind.DATA_VARIABLE_MULTIPLICATIONS,
+        MethodKind.WHERE_VARIABLES,
+        MethodKind.FILTER
+      )
 
+  // Lambdas inside a then-block condition crash the compiler: https://github.com/pshevche/spockk/issues/1104
   private fun allAreCleanupFailures(failures: List<Throwable>) =
     failures.all { it is InternalSpockError && it.message!!.startsWith("Failing at ") }
 
@@ -52,9 +53,11 @@ class StoreSpec : Specification() {
 
   @MigratedFrom("org.spockframework.runtime.StoreSpec#properly handles failures during store cleanup")
   fun `properly handles failures during store cleanup`(methodKinds: List<MethodKind>) {
-    `when`
+    given
     StoreRecorder.cleanupOrder = mutableListOf()
     StoreRecorder.failingKinds = methodKinds.toSet()
+
+    `when`
     val failures =
       EngineTestKit.engine("spock")
         .selectors(selectClass(FailingStoreSpec::class.java))
@@ -70,9 +73,9 @@ class StoreSpec : Specification() {
     then
     failures.isNotEmpty()
     allAreCleanupFailures(failures)
-    sortedNames(StoreRecorder.cleanupOrder) == sortedNames(SUPPORTED_METHOD_KINDS)
+    sortedNames(StoreRecorder.cleanupOrder) == sortedNames(supportedMethodKinds)
 
     where
-    variable(methodKinds).from(METHOD_KIND_SETS)
+    variable(methodKinds).from(listOf(supportedMethodKinds) + supportedMethodKinds.chunked(1))
   }
 }
