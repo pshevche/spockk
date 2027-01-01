@@ -6,7 +6,8 @@ from pathlib import Path
 from typing import Literal
 
 ANNOTATION_NAME_RE = re.compile(r"@(\w+)")
-STRING_LITERAL_RE = re.compile(r'"([^"]*)"')
+STRING_LITERAL_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
+KOTLIN_ESCAPE_RE = re.compile(r"\\(.)")
 GAP_RE = re.compile(r"(?:#|/issues/)(\d+)")
 
 Annotation = tuple[str, str | None, int, int]  # name, raw args, start, end
@@ -20,8 +21,20 @@ class Coverage:
     reason: str | None = None
 
 
+def _unescape(literal: str) -> str:
+    return KOTLIN_ESCAPE_RE.sub(r"\1", literal)
+
+
 def _line_of(text: str, index: int) -> int:
     return text.count("\n", 0, index) + 1
+
+
+def _end_of_string(text: str, start: int) -> int:
+    """Index just past the string literal opening at `start`, honouring backslash escapes."""
+    j = start + 1
+    while j < len(text) and text[j] != '"':
+        j += 2 if text[j] == "\\" else 1
+    return j + 1
 
 
 def _find_annotations(text: str) -> list[Annotation]:
@@ -41,6 +54,9 @@ def _find_annotations(text: str) -> list[Annotation]:
             depth = 1
             j = i + 1
             while j < len(text) and depth > 0:
+                if text[j] == '"':
+                    j = _end_of_string(text, j)
+                    continue
                 if text[j] == "(":
                     depth += 1
                 elif text[j] == ")":
@@ -79,7 +95,7 @@ def _scan_file(path: Path) -> dict[str, Coverage]:
         migrated = next((a for a in block if a[0] == "MigratedFrom"), None)
         if migrated is None:
             continue
-        keys = STRING_LITERAL_RE.findall(migrated[1] or "")
+        keys = [_unescape(k) for k in STRING_LITERAL_RE.findall(migrated[1] or "")]
         if not keys:
             continue
 

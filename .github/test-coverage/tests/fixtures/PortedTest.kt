@@ -19,4 +19,7 @@ class PortedTest : Specification() {
 
   @MigratedFrom("org.spockframework.smoke.D#@PendingFeature marks failing feature as skipped")
   fun `@PendingFeature marks failing feature as skipped`() {}
+
+  @MigratedFrom("org.spockframework.smoke.E#unbalanced char(act \\\\ers")
+  fun `key with an unbalanced paren and escaped backslashes`() {}
 }
