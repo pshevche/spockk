@@ -25,16 +25,12 @@ import org.spockframework.runtime.SpockAssertionError
 import spock.lang.PendingFeature
 import spock.lang.Specification
 
-/**
- * Exercises `verifyEach` - implicit conditions run once per element, with the element as the
- * implicit target, collecting failures across every element instead of stopping at the first one.
- */
 class VerifyEachBlocks : Specification() {
 
   @MigratedFrom("org.spockframework.smoke.VerifyEachBlocks#verifyEach succeeds")
   fun `verifyEach succeeds`() {
     given
-    val range = (1..10).toList()
+    val range = 1..10
 
     expect
     verifyEach(range) {
@@ -46,67 +42,95 @@ class VerifyEachBlocks : Specification() {
   @MigratedFrom("org.spockframework.smoke.VerifyEachBlocks#verifyEach handles a single failed element verification")
   fun `verifyEach handles a single failed element verification`() {
     given
-    val range = (1..10).toList()
+    val range = 1..10
 
     `when`
-    val e = catchFailure { allBelowTen(range) }
+    verifyEach(range) {
+      this < 10
+    }
 
     then
-    e is SpockAssertionError
-    e.message == SINGLE_FAILURE
+    val e = thrown(SpockAssertionError::class.java)
+    e.message ==
+      """
+      |Assertions failed for item[9] 10:
+      |Condition not satisfied:
+      |
+      |this < 10
+      ||    |
+      |10   false
+      |
+      """.trimMargin()
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/812")
   @MigratedFrom("org.spockframework.smoke.VerifyEachBlocks#verifyEach handles multiple failed element verifications")
   fun `verifyEach handles multiple failed element verifications`() {
     given
-    val range = (1..10).toList()
+    val range = 1..10
 
     `when`
-    val e = catchFailure { allEven(range) }
+    verifyEach(range) {
+      this % 2 == 0
+    }
 
     then
-    e is MultipleFailuresError
-    e.message == MULTIPLE_FAILURES
+    val e = thrown(MultipleFailuresError::class.java)
+    e.message == oddItemFailures()
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/812")
   @MigratedFrom("org.spockframework.smoke.VerifyEachBlocks#rendering of the item can be customized with the namer")
   fun `rendering of the item can be customized with the namer`() {
     given
-    val range = (1..10).toList()
+    val range = 1..10
 
     `when`
-    val e = catchFailure { allBelowTenNamed(range) }
+    verifyEach(range, { "int($it)" }) {
+      this < 10
+    }
 
     then
-    e is SpockAssertionError
-    e.message == NAMED_FAILURE
+    val e = thrown(SpockAssertionError::class.java)
+    e.message ==
+      """
+      |Assertions failed for item[9] int(10):
+      |Condition not satisfied:
+      |
+      |this < 10
+      ||    |
+      |10   false
+      |
+      """.trimMargin()
   }
 
   @MigratedFrom("org.spockframework.smoke.VerifyEachBlocks#verifyEach fails handles exception")
   fun `verifyEach fails handles exception`() {
     given
-    val range = (1..10).toList()
+    val range = 1..10
 
     `when`
-    val e = catchFailure { throwAtFive(range) }
+    verifyEach(range) {
+      if (this == 5) throw RuntimeException("x == $this").withoutStackTrace()
+    }
 
     then
-    e is SpockAssertionError
+    val e = thrown(SpockAssertionError::class.java)
     e.message == "Assertions failed for item[4] 5:\njava.lang.RuntimeException: x == 5"
   }
 
   @MigratedFrom("org.spockframework.smoke.VerifyEachBlocks#verifyEach fails handles exceptions")
   fun `verifyEach fails handles exceptions`() {
     given
-    val range = (1..10).toList()
+    val range = 1..10
 
     `when`
-    val e = catchFailure { throwAtFiveAndSix(range) }
+    verifyEach(range) {
+      if (this in 5..6) throw RuntimeException("x == $this").withoutStackTrace()
+    }
 
     then
-    e is MultipleFailuresError
+    val e = thrown(MultipleFailuresError::class.java)
     e.message ==
       "Multiple Failures (2 failures)\n" +
       "\torg.spockframework.runtime.SpockAssertionError: Assertions failed for item[4] 5:\n" +
@@ -115,47 +139,33 @@ class VerifyEachBlocks : Specification() {
       "java.lang.RuntimeException: x == 6"
   }
 
-  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/761")
+  @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/1185")
   @MigratedFrom("org.spockframework.smoke.VerifyEachBlocks#verifyEach fails handles nested exceptions")
   fun `verifyEach fails handles nested exceptions`() {
     given
-    val range = (1..10).toList()
+    val range = 1..10
 
     `when`
-    val e = catchFailure { verifyEach(range) { checks(this) } }
+    verifyEach(range) {
+      checks(this)
+    }
 
     then
-    e is MultipleFailuresError
-    e.message == NESTED_FAILURES
+    val e = thrown(MultipleFailuresError::class.java)
+    e.message ==
+      "Multiple Failures (2 failures)\n" +
+      "\torg.spockframework.runtime.SpockAssertionError: Assertions failed for item[4] 5:\n" +
+      "Condition failed with Exception:\n\nchecks(this)\n|      |\n|      5\n" +
+      "java.lang.RuntimeException: x == 5\n\n" +
+      "\torg.spockframework.runtime.SpockAssertionError: Assertions failed for item[6] 7:\n" +
+      "Condition not satisfied:\n\nx != 7\n| |\n7 false\n"
   }
 
-  private fun allBelowTen(range: List<Int>) {
-    verifyEach(range) {
-      this < 10
-    }
-  }
-
-  private fun allEven(range: List<Int>) {
-    verifyEach(range) {
-      this % 2 == 0
-    }
-  }
-
-  private fun allBelowTenNamed(range: List<Int>) {
-    verifyEach(range, { "int($it)" }) {
-      this < 10
-    }
-  }
-
-  private fun throwAtFive(range: List<Int>) {
-    verifyEach(range) {
-      if (this == 5) throw RuntimeException("x == $this").withoutStackTrace()
-    }
-  }
-
-  private fun throwAtFiveAndSix(range: List<Int>) {
-    verifyEach(range) {
-      if (this in 5..6) throw RuntimeException("x == $this").withoutStackTrace()
+  private fun oddItemFailures() = buildString {
+    append("Multiple Failures (5 failures)")
+    for (i in listOf(1, 3, 5, 7, 9)) {
+      append("\n\torg.spockframework.runtime.SpockAssertionError: Assertions failed for item[${i - 1}] $i:\n")
+      append("Condition not satisfied:\n\nthis % 2 == 0\n|    |   |\n$i    1   false\n")
     }
   }
 
@@ -174,50 +184,5 @@ class VerifyEachBlocks : Specification() {
     assert(x != 7)
   }
 
-  private fun catchFailure(action: () -> Unit): Throwable {
-    try {
-      action()
-    } catch (e: Throwable) {
-      return e
-    }
-    throw AssertionError("expected a failure but none was thrown")
-  }
-
   private fun <T : Throwable> T.withoutStackTrace(): T = apply { stackTrace = emptyArray() }
-
-  private companion object {
-    val SINGLE_FAILURE =
-      """
-      |Assertions failed for item[9] 10:
-      |Condition not satisfied:
-      |
-      |this < 10
-      ||    |
-      |10   false
-      |
-      """.trimMargin()
-    val MULTIPLE_FAILURES = buildString {
-      append("Multiple Failures (5 failures)")
-      for (i in listOf(1, 3, 5, 7, 9)) {
-        append("\n\torg.spockframework.runtime.SpockAssertionError: Assertions failed for item[${i - 1}] $i:\n")
-        append("Condition not satisfied:\n\nthis % 2 == 0\n|    |   |\n$i    1   false\n")
-      }
-    }
-    val NAMED_FAILURE =
-      """
-      |Assertions failed for item[9] int(10):
-      |Condition not satisfied:
-      |
-      |this < 10
-      ||    |
-      |10   false
-      |
-      """.trimMargin()
-    val NESTED_FAILURES =
-      "Multiple Failures (2 failures)\n" +
-        "\torg.spockframework.runtime.SpockAssertionError: Assertions failed for item[4] 5:\n" +
-        "java.lang.RuntimeException: x == 5\n" +
-        "\torg.spockframework.runtime.SpockAssertionError: Assertions failed for item[6] 7:\n" +
-        "Condition not satisfied:\n\nx != 7\n| |\n7 false\n"
-  }
 }
