@@ -25,20 +25,9 @@ import org.spockframework.runtime.extension.IStore
 import spock.lang.AutoCleanup
 import spock.lang.Specification
 import java.util.function.Function
-import java.util.function.Supplier
 
 private val NS1 = IStore.Namespace.create("NS1")
 private val NS2 = IStore.Namespace.create("NS2")
-
-@Suppress("UNCHECKED_CAST")
-private val nullableStringType = String::class.java as Class<String?>
-
-private val defaultSupplier = Supplier { "default" }
-private val nullSupplier = Supplier<String?> { null }
-private val failingSupplier = Supplier<String> { throw RuntimeException() }
-private val nullCreator = Function<String, String?> { null }
-private val failingCreator = Function<String, String> { throw RuntimeException() }
-private val failingNullableCreator = Function<String, String?> { throw RuntimeException() }
 
 class NamespacedExtensionStoreSpec : Specification() {
 
@@ -113,25 +102,6 @@ class NamespacedExtensionStoreSpec : Specification() {
     ns1Root.get<String>("key") == null
   }
 
-  @MigratedFrom("org.spockframework.runtime.NamespacedExtensionStoreSpec#returns default value from supplier if absent")
-  fun `returns default value from supplier if absent`() {
-    expect
-    ns1Root.getOrDefault("key", String::class.java, defaultSupplier) == "default"
-
-    and
-    ns1Root.get<String>("key") == null
-  }
-
-  @MigratedFrom("org.spockframework.runtime.NamespacedExtensionStoreSpec#default value supplier is not called if value is present")
-  fun `default value supplier is not called if value is present`() {
-    given
-    ns1Root.put<Any?>("key", "something")
-
-    expect
-    ns1Root.getOrDefault("key", String::class.java, failingSupplier) == "something"
-    ns1Child.getOrDefault("key", String::class.java, failingSupplier) == "something"
-  }
-
   @MigratedFrom("org.spockframework.runtime.NamespacedExtensionStoreSpec#retrieving a stored value with the wrong required type throws a StoreException")
   fun `retrieving a stored value with the wrong required type throws a StoreException`() {
     `when`
@@ -178,30 +148,10 @@ class NamespacedExtensionStoreSpec : Specification() {
   fun `using getOrComputeIfAbsent on a stored value with the wrong required type throws a StoreException`() {
     `when`
     ns1Root.put<Any?>("key", emptyList<Any>())
-    ns1Root.getOrComputeIfAbsent("key", failingCreator, String::class.java)
+    ns1Root.getOrComputeIfAbsent("key", Function<String, String> { throw RuntimeException() }, String::class.java)
 
     then
     thrown(IStore.StoreException::class.java)
-  }
-
-  @MigratedFrom("org.spockframework.runtime.NamespacedExtensionStoreSpec#returning null default values is valid")
-  fun `returning null default values is valid`() {
-    expect
-    ns1Root.getOrDefault("key", nullableStringType, null as String?) == null
-    ns1Root.getOrDefault("key", nullableStringType, nullSupplier) == null
-    ns1Root.getOrComputeIfAbsent("a", nullCreator) == null
-    ns1Root.getOrComputeIfAbsent("b", nullCreator, nullableStringType) == null
-  }
-
-  @MigratedFrom("org.spockframework.runtime.NamespacedExtensionStoreSpec#null values still count as present")
-  fun `null values still count as present`() {
-    given
-    ns1Root.put<Any?>("key", null)
-
-    expect
-    ns1Root.getOrComputeIfAbsent("a", nullCreator) == null
-    ns1Root.getOrComputeIfAbsent("a", failingNullableCreator) == null
-    ns1Root.getOrComputeIfAbsent("key", failingNullableCreator) == null
   }
 
   @MigratedFrom("org.spockframework.runtime.NamespacedExtensionStoreSpec#root stores have no parent and return themselves as root")

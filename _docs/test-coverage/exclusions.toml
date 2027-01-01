@@ -3688,3 +3688,27 @@ status = "blocked"
 reason = "Checks the reverse close order with three consecutive then: blocks, one interaction each. Spockk's block-order validator rejects a 'then' directly after a 'then'; folding them into 'and' would compile but stop checking the order, so the port would pass for the wrong reason"
 gap = "https://github.com/pshevche/spockk/issues/712"
 decided = "2026-10-14"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#returns default value from supplier if absent"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#default value supplier is not called if value is present"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#returning null default values is valid"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#null values still count as present"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
