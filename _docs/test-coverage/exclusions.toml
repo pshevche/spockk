@@ -3652,3 +3652,63 @@ decided = "2026-10-30"
 status = "not-applicable"
 reason = "Guarded upstream by @Requires on Groovy 2; Spockk builds against Groovy 6, where the Groovy 3+ variant ('values with same literal representations') is the one that applies"
 decided = "2026-12-31"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#create object via getOrComputeIfAbsent(Class)"]]
+status = "blocked"
+reason = "Starts with expect: and then continues with when:/then:. Spockk's block-order validator only allows 'and'/'cleanup'/'where' after 'expect:', rejecting 'when:', even though real Spock's BlockParseInfo.EXPECT explicitly allows a following WHEN"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-14"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#create object via getOrComputeIfAbsent(key, creator)"]]
+status = "blocked"
+reason = "Starts with expect: and then continues with when:/then:. Spockk's block-order validator only allows 'and'/'cleanup'/'where' after 'expect:', rejecting 'when:', even though real Spock's BlockParseInfo.EXPECT explicitly allows a following WHEN"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-14"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#create object via getOrComputeIfAbsent(key, creator, type)"]]
+status = "blocked"
+reason = "Starts with expect: and then continues with when:/then:. Spockk's block-order validator only allows 'and'/'cleanup'/'where' after 'expect:', rejecting 'when:', even though real Spock's BlockParseInfo.EXPECT explicitly allows a following WHEN"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-14"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#removing items returns the stored value"]]
+status = "blocked"
+reason = "Checks the stored value in expect: before the first when:/then:. Spockk's block-order validator only allows 'and'/'cleanup'/'where' after 'expect:', rejecting 'when:', even though real Spock's BlockParseInfo.EXPECT explicitly allows a following WHEN"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-14"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#removing items returns the stored value with required type"]]
+status = "blocked"
+reason = "Checks the stored value in expect: before the first when:/then:. Spockk's block-order validator only allows 'and'/'cleanup'/'where' after 'expect:', rejecting 'when:', even though real Spock's BlockParseInfo.EXPECT explicitly allows a following WHEN"
+gap = "https://github.com/pshevche/spockk/issues/665"
+decided = "2026-10-14"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#AutoCloseable items are closed in reverse insertion order when the store is closed, but not when they have been removed or replaced prior"]]
+status = "blocked"
+reason = "Checks the reverse close order with three consecutive then: blocks, one interaction each. Spockk's block-order validator rejects a 'then' directly after a 'then'; folding them into 'and' would compile but stop checking the order, so the port would pass for the wrong reason"
+gap = "https://github.com/pshevche/spockk/issues/712"
+decided = "2026-10-14"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#returns default value from supplier if absent"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#default value supplier is not called if value is present"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#returning null default values is valid"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
+
+[["org.spockframework.runtime.NamespacedExtensionStoreSpec#null values still count as present"]]
+status = "blocked"
+reason = "The Supplier/Function argument has to be a lambda written inside the expect: condition, and a lambda nested in a condition crashes the Kotlin compiler during IR lowering; hoisting the lambda out of the condition would change what the feature writes"
+gap = "https://github.com/pshevche/spockk/issues/938"
+decided = "2027-01-01"
