@@ -3729,3 +3729,9 @@ status = "blocked"
 reason = "Spockk's verifyEach block only receives the element as its receiver, so a block that also takes the index does not compile"
 gap = "https://github.com/pshevche/spockk/issues/813"
 decided = "2026-10-26"
+
+[["org.spockframework.smoke.SpecInheritance#private feature methods with same name can coexist peacefully in inheritance chain"]]
+status = "blocked"
+reason = "Upstream's feature consists of a setup block only, and Spockk rejects a feature that ends on setup"
+gap = "https://github.com/pshevche/spockk/issues/795"
+decided = "2026-10-30"
