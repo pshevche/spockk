@@ -3772,13 +3772,15 @@ reason = "Kotlin's static typing replaces Spock's runtime checks on a `with` tar
 decided = "2026-10-26"
 
 [["org.spockframework.smoke.WithBlockFailingConditions#with target null and incompatible type fails"]]
-status = "not-applicable"
-reason = "Kotlin's static typing replaces Spock's runtime checks on a `with` target: `verify` has no explicit target type overload, so there is nothing to check at runtime"
+status = "blocked"
+reason = "`verify` has no overload that takes an expected target type, so the typed-target check cannot be written yet"
+gap = "https://github.com/pshevche/spockk/issues/945"
 decided = "2026-10-26"
 
 [["org.spockframework.smoke.WithBlockFailingConditions#with target and incompatible type fails"]]
-status = "not-applicable"
-reason = "Kotlin's static typing replaces Spock's runtime checks on a `with` target: `verify(list, String)` does not exist; a mismatched receiver type is a compile error instead of a runtime SpockAssertionError"
+status = "blocked"
+reason = "`verify` has no overload that takes an expected target type, so the typed-target check cannot be written yet"
+gap = "https://github.com/pshevche/spockk/issues/945"
 decided = "2026-10-26"
 
 [["org.spockframework.smoke.WithBlockFailingConditions#GDK method that looks like built-in method as implicit condition"]]
