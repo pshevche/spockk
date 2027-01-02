@@ -3735,3 +3735,27 @@ status = "blocked"
 reason = "Upstream's feature consists of a setup block only, and Spockk rejects a feature that ends on setup"
 gap = "https://github.com/pshevche/spockk/issues/795"
 decided = "2026-10-30"
+
+[["org.spockframework.smoke.WithBlocks#fail if expected target type isn't met"]]
+status = "blocked"
+reason = "Spockk's verify has no overload that checks the target's expected type at runtime, so the Spock with(target, Type) call has no equivalent to compile against"
+gap = "https://github.com/pshevche/spockk/issues/945"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.WithBlocks#can state the expected target type"]]
+status = "blocked"
+reason = "Spockk's verify has no overload that states the target's expected type; an explicit cast would only exercise Kotlin's cast, not Spockk"
+gap = "https://github.com/pshevche/spockk/issues/945"
+decided = "2026-10-30"
+
+[["org.spockframework.smoke.WithBlocks#don't turn nested statements into conditions"]]
+status = "blocked"
+reason = "A lambda-taking call such as list.any { it == 2 } as an implicit condition crashes the Kotlin compiler with a StackOverflowError during IR lowering once the plugin rewrites the condition"
+gap = "https://github.com/pshevche/spockk/issues/819"
+decided = "2026-10-26"
+
+[["org.spockframework.smoke.WithBlocks#a closure encloses a with clause that has a method condition"]]
+status = "blocked"
+reason = "A verify call inside a lambda is not rewritten, so its conditions are silently ignored. The port compiles and passes even when the condition is false, so it would not test anything"
+gap = "https://github.com/pshevche/spockk/issues/820"
+decided = "2026-10-26"
