@@ -152,7 +152,7 @@ class NameClashes : Specification() {
   fun `addEqualMethodName does not clash with rewritten interaction`() {
     val addEqualMethodName = Any()
     val obj = Mock(Greeter::class.java)
-    (0..Int.MAX_VALUE) * obj.getUsername()
+    (0..Int.MAX_VALUE) * obj.anyMethod()
 
     expect
     true
@@ -174,7 +174,7 @@ class NameClashes : Specification() {
   fun `setArgListKind does not clash with rewritten interaction`() {
     val setArgListKind = Any()
     val obj = Mock(Greeter::class.java)
-    (0..Int.MAX_VALUE) * obj.greet(any())
+    (0..Int.MAX_VALUE) * obj.getUsername()
 
     expect
     true
@@ -185,7 +185,7 @@ class NameClashes : Specification() {
   fun `addEqualArg does not clash with rewritten interaction`() {
     val addEqualArg = Any()
     val obj = Mock(Greeter::class.java)
-    (0..Int.MAX_VALUE) * obj.greet("Alice")
+    (0..Int.MAX_VALUE) * obj.greet(any())
 
     expect
     true
@@ -196,7 +196,7 @@ class NameClashes : Specification() {
   fun `addCodeResponse does not clash with rewritten interaction`() {
     val addCodeResponse = Any()
     val obj = Mock(Greeter::class.java)
-    (0..Int.MAX_VALUE) * obj.greet("Alice") does { "Hi" }
+    obj.greet("Alice") does { "Hi" }
 
     expect
     true
@@ -207,7 +207,7 @@ class NameClashes : Specification() {
   fun `addConstantResponse does not clash with rewritten interaction`() {
     val addConstantResponse = Any()
     val obj = Mock(Greeter::class.java)
-    (0..Int.MAX_VALUE) * obj.greet("Alice") returns "Hi"
+    obj.greet("Alice") returns "Hi"
 
     expect
     true
