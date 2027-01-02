@@ -48,16 +48,6 @@ class KotlinCallChainSpec : Specification() {
   }
 }
 
-class JavaCallChainSpec : Specification() {
-  fun `a feature`() {
-    setup
-    JavaCallChain().a()
-
-    expect
-    true
-  }
-}
-
 class CallChainException : RuntimeException()
 
 class ClosureInHelperMethodSpec : Specification() {

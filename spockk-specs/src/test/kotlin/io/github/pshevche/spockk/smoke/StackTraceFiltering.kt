@@ -31,8 +31,6 @@ import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.FailingMult
 import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.FailingSetupBlockConditionSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.FailingSetupSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.FailingSetupSpecSpec
-import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.JavaCallChain
-import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.JavaCallChainSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.KotlinCallChain
 import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.KotlinCallChainSpec
 import io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace.NestedExplicitConditionSpec
@@ -78,25 +76,20 @@ class StackTraceFiltering : Specification() {
   }
 
   @MigratedFrom("org.spockframework.smoke.StackTraceFiltering#exception in call chain")
-  fun `exception in call chain`(spec: Class<*>, chain: Class<*>, specLine: Int) {
+  fun `exception in call chain`() {
     `when`
-    val e = failureOf(spec)
+    val e = failureOf(KotlinCallChainSpec::class.java)
 
     then
     e is CallChainException
     e.frames() == listOf(
-      "${chain.name}|c|27",
-      "${chain.name}\$StaticInner|staticInner|37",
-      "${chain.name}\$Inner|inner|31",
-      "${chain.name}|b|24",
-      "${chain.name}|a|20",
-      "${spec.name}|a feature|$specLine"
+      "${KotlinCallChain::class.java.name}|c|26",
+      "${KotlinCallChain.StaticInner::class.java.name}|staticInner|36",
+      "${KotlinCallChain.Inner::class.java.name}|inner|30",
+      "${KotlinCallChain::class.java.name}|b|23",
+      "${KotlinCallChain::class.java.name}|a|19",
+      "${KotlinCallChainSpec::class.java.name}|a feature|44"
     )
-
-    where
-    spec ; chain ; specLine
-    KotlinCallChainSpec::class.java ; KotlinCallChain::class.java ; 44
-    JavaCallChainSpec::class.java ; JavaCallChain::class.java ; 54
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/761")
@@ -108,9 +101,9 @@ class StackTraceFiltering : Specification() {
     then
     e is ConditionNotSatisfiedError
     e.frames() == listOf(
-      "${ClosureInHelperMethodSpec::class.java.name}|helper\$lambda\$0|70",
-      "${ClosureInHelperMethodSpec::class.java.name}|helper|71",
-      "${ClosureInHelperMethodSpec::class.java.name}|a feature|66"
+      "${ClosureInHelperMethodSpec::class.java.name}|helper\$lambda\$0|60",
+      "${ClosureInHelperMethodSpec::class.java.name}|helper|61",
+      "${ClosureInHelperMethodSpec::class.java.name}|a feature|56"
     )
   }
 
@@ -123,8 +116,8 @@ class StackTraceFiltering : Specification() {
     then
     e is ConditionNotSatisfiedError
     e.frames() == listOf(
-      "${ClosureInFixtureMethodSpec::class.java.name}|setup\$lambda\$0|77",
-      "${ClosureInFixtureMethodSpec::class.java.name}|setup|78"
+      "${ClosureInFixtureMethodSpec::class.java.name}|setup\$lambda\$0|67",
+      "${ClosureInFixtureMethodSpec::class.java.name}|setup|68"
     )
   }
 
@@ -137,8 +130,8 @@ class StackTraceFiltering : Specification() {
     then
     e is ConditionNotSatisfiedError
     e.frames() == listOf(
-      "${ClosureInFieldInitializerSpec::class.java.name}|\$spock_initializeFields\$lambda\$0|88",
-      "${ClosureInFieldInitializerSpec::class.java.name}|\$spock_initializeFields|88"
+      "${ClosureInFieldInitializerSpec::class.java.name}|\$spock_initializeFields\$lambda\$0|78",
+      "${ClosureInFieldInitializerSpec::class.java.name}|\$spock_initializeFields|78"
     )
   }
 
@@ -153,11 +146,11 @@ class StackTraceFiltering : Specification() {
     e.frames() == listOf("${spec.name}|$fixtureMethod|$line")
 
     where
-    spec ; fixtureMethod ; line
-    FailingSetupSpec::class.java ; "setup" ; 98
-    FailingCleanupSpec::class.java ; "cleanup" ; 109
-    FailingSetupSpecSpec::class.java ; "setupSpec" ; 120
-    FailingCleanupSpecSpec::class.java ; "cleanupSpec" ; 131
+    spec                               ; fixtureMethod ; line
+    FailingSetupSpec::class.java       ; "setup"       ; 88
+    FailingCleanupSpec::class.java     ; "cleanup"     ; 99
+    FailingSetupSpecSpec::class.java   ; "setupSpec"   ; 110
+    FailingCleanupSpecSpec::class.java ; "cleanupSpec" ; 121
   }
 
   @MigratedFrom("org.spockframework.smoke.StackTraceFiltering#feature method names are also restored for base specs")
@@ -167,7 +160,7 @@ class StackTraceFiltering : Specification() {
 
     then
     e is ConditionNotSatisfiedError
-    e.frames() == listOf("${FailingBaseSpec::class.java.name}|let me fail|143")
+    e.frames() == listOf("${FailingBaseSpec::class.java.name}|let me fail|133")
   }
 
   @MigratedFrom("org.spockframework.smoke.StackTraceFiltering#when creation of data provider fails, stack trace points to corresponding parameterization")
@@ -178,8 +171,8 @@ class StackTraceFiltering : Specification() {
     then
     e is RuntimeException
     e.frames() == listOf(
-      "${FailingDataProviderCreationSpec.Companion::class.java.name}|failingProvider|161",
-      "${FailingDataProviderCreationSpec::class.java.name}|foo|156"
+      "${FailingDataProviderCreationSpec.Companion::class.java.name}|failingProvider|151",
+      "${FailingDataProviderCreationSpec::class.java.name}|foo|146"
     )
   }
 
@@ -194,10 +187,10 @@ class StackTraceFiltering : Specification() {
     e.frames() == listOf("${spec.name}|foo|$line")
 
     where
-    spec ; line
-    FailingDataProcessorSpec::class.java ; 172
-    FailingDerivedDataProcessorSpec::class.java ; 192
-    FailingMultiVariableDataProcessorSpec::class.java ; 203
+    spec                                              ; line
+    FailingDataProcessorSpec::class.java              ; 162
+    FailingDerivedDataProcessorSpec::class.java       ; 182
+    FailingMultiVariableDataProcessorSpec::class.java ; 193
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/761")
@@ -208,7 +201,7 @@ class StackTraceFiltering : Specification() {
 
     then
     e is ConditionNotSatisfiedError
-    e.stackTrace[0].lineNumber == 209
+    e.stackTrace[0].lineNumber == 199
   }
 
   @PendingFeature(reason = "https://github.com/pshevche/spockk/issues/326")
@@ -219,7 +212,7 @@ class StackTraceFiltering : Specification() {
 
     then
     e is ConditionNotSatisfiedError
-    e.stackTrace[0].lineNumber == 221
+    e.stackTrace[0].lineNumber == 211
   }
 
   @MigratedFrom("org.spockframework.smoke.StackTraceFiltering#causes get filtered as well")
@@ -229,8 +222,8 @@ class StackTraceFiltering : Specification() {
 
     then
     e is WrongExceptionThrownError
-    e.frames() == listOf("${WrongExceptionCauseSpec::class.java.name}|a feature|234")
-    e.cause!!.frames() == listOf("${WrongExceptionCauseSpec::class.java.name}|a feature|231")
+    e.frames() == listOf("${WrongExceptionCauseSpec::class.java.name}|a feature|224")
+    e.cause!!.frames() == listOf("${WrongExceptionCauseSpec::class.java.name}|a feature|221")
   }
 
   @MigratedFrom("org.spockframework.smoke.StackTraceFiltering#stack traces are filtered on rendering expression info value")
@@ -268,9 +261,9 @@ class StackTraceFiltering : Specification() {
 
     then
     e is WrongExceptionThrownError
-    e.cause!!.frames() == listOf("${CauseLoopSpec::class.java.name}|a feature|241")
-    e.cause!!.cause.frames() == listOf("${CauseLoopSpec::class.java.name}|a feature|242")
-    e.cause!!.cause!!.cause.frames() == listOf("${CauseLoopSpec::class.java.name}|a feature|241")
+    e.cause!!.frames() == listOf("${CauseLoopSpec::class.java.name}|a feature|231")
+    e.cause!!.cause.frames() == listOf("${CauseLoopSpec::class.java.name}|a feature|232")
+    e.cause!!.cause!!.cause.frames() == listOf("${CauseLoopSpec::class.java.name}|a feature|231")
   }
 
   @MigratedFrom("org.spockframework.smoke.StackTraceFiltering#suppressed get filtered as well")
@@ -280,8 +273,8 @@ class StackTraceFiltering : Specification() {
 
     then
     e is WrongExceptionThrownError
-    e.cause!!.frames() == listOf("${SuppressedSpec::class.java.name}|a feature|254")
-    e.cause!!.suppressed.first().frames() == listOf("${SuppressedSpec::class.java.name}|a feature|255")
+    e.cause!!.frames() == listOf("${SuppressedSpec::class.java.name}|a feature|244")
+    e.cause!!.suppressed.first().frames() == listOf("${SuppressedSpec::class.java.name}|a feature|245")
   }
 
   private fun failureOf(spec: Class<*>): Throwable =

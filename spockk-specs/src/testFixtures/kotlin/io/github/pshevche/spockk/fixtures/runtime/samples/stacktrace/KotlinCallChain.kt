@@ -14,7 +14,6 @@
 
 package io.github.pshevche.spockk.fixtures.runtime.samples.stacktrace
 
-// Must stay line-for-line identical to JavaCallChain.java.
 class KotlinCallChain {
   fun a() {
     b()
